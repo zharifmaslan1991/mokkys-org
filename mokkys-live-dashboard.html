@@ -1,0 +1,3595 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mokkys Construction Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Surfaces */
+  --bg:      #f5f5f7;
+  --s1:      #ffffff;
+  --s2:      #f5f5f7;
+  --s3:      #e8e8ed;
+  --s4:      #d1d1d6;
+  /* Borders */
+  --border:  rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  /* Text */
+  --text:    #1d1d1f;
+  --muted:   #86868b;
+  --muted2:  #6e6e73;
+  /* Accent — Apple Blue */
+  --accent:  #0071e3;
+  --accent-light: rgba(0,113,227,0.10);
+  /* Project colours */
+  --glo:      #ff6535;
+  --shah:     #0071e3;
+  --lala:     #7b61ff;
+  --toppen:   #ff2d55;
+  --bukit:    #34c759;
+  --picorp:   #bf5af2;
+  --pastries: #ff6b35;
+  /* Phase colours */
+  --p1:      #30d158;
+  --p2:      #ff9f0a;
+  --p3:      #0a84ff;
+  --p4:      #ff375f;
+  --p5:      #bf5af2;
+  /* Status */
+  --success: #34c759;
+  --warn:    #ff9500;
+  --danger:  #ff3b30;
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* ── DARK MODE ── */
+html.dark {
+  --bg:      #000000;
+  --s1:      #1c1c1e;
+  --s2:      #2c2c2e;
+  --s3:      #3a3a3c;
+  --s4:      #48484a;
+  --border:  rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text:    #f5f5f7;
+  --muted:   #636366;
+  --muted2:  #8e8e93;
+  --accent:  #0a84ff;
+  --accent-light: rgba(10,132,255,0.15);
+  --success: #30d158;
+  --warn:    #ff9f0a;
+  --danger:  #ff453a;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+}
+html.dark nav{
+  background: rgba(28,28,30,0.85);
+  border-bottom-color: var(--border);
+}
+html.dark .g-task-label,
+html.dark .g-ms-label{ background: var(--bg); }
+
+/* ── GLOBAL ── */
+*, *::before, *::after{
+  box-sizing:border-box;margin:0;padding:0;
+  transition: background-color 0.3s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+html{ scroll-behavior:smooth; }
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── MODE TOGGLE ── */
+.mode-toggle{
+  display:flex;align-items:center;gap:6px;
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:20px;padding:5px 14px 5px 10px;
+  cursor:pointer;font-family:'Inter',sans-serif;font-size:11px;
+  font-weight:600;color:var(--muted2);
+  user-select:none;
+}
+.mode-toggle:hover{ background:var(--s3); color:var(--text); }
+.mode-toggle-icon{ font-size:13px;line-height:1; }
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background: rgba(245,245,247,0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 32px;
+  height:60px;
+  gap:8px;
+}
+.nav-brand{
+  font-size:15px;font-weight:700;letter-spacing:-0.3px;
+  color:var(--text);
+  display:flex;align-items:center;gap:10px;
+  white-space:nowrap;
+}
+.nav-brand-dot{
+  width:8px;height:8px;
+  background:var(--accent);border-radius:50%;
+  animation:pulse 2s infinite;
+  flex-shrink:0;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.75);}}
+
+.nav-tabs{display:flex;gap:2px;margin-left:20px;}
+.nav-tab{
+  padding:6px 16px;font-size:12px;font-weight:500;
+  cursor:pointer;border-radius:20px;
+  color:var(--muted2);
+  background:none;border:none;
+  font-family:'Inter',sans-serif;
+  letter-spacing:-0.1px;
+}
+.nav-tab:hover{ color:var(--text); background:var(--s3); }
+.nav-tab.active{
+  color:var(--accent);
+  background:var(--accent-light);
+  font-weight:600;
+}
+
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:16px;}
+.live-badge{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;letter-spacing:0.2px;
+  color:var(--success);
+}
+.live-dot{
+  width:6px;height:6px;background:var(--success);
+  border-radius:50%;animation:pulse 1.5s infinite;
+}
+#clock{ font-size:14px;font-weight:700;color:var(--text);line-height:1.2;letter-spacing:-0.3px; }
+#date-display{ font-size:10px;color:var(--muted);line-height:1.2;letter-spacing:0.1px; }
+.nav-datetime{display:flex;flex-direction:column;align-items:flex-end;gap:1px;}
+
+/* ── PAGES ── */
+.page{display:none;animation:fadeIn 0.25s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+/* ── SHARED CARD ── */
+.card{
+  background:var(--s1);
+  border-radius:16px;
+  box-shadow:var(--shadow-sm);
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+.card-title{
+  font-size:11px;font-weight:600;letter-spacing:0.3px;
+  text-transform:uppercase;color:var(--muted);
+  margin-bottom:16px;
+}
+
+/* ── OVERVIEW ── */
+.overview-grid{
+  display:flex;flex-direction:column;gap:20px;
+  padding:28px 32px;
+}
+
+/* Stat strip */
+.stat-strip{
+  display:grid;grid-template-columns:repeat(3,auto) 1fr;
+  gap:0;
+  background:var(--s1);
+  border-radius:16px;
+  box-shadow:var(--shadow-sm);
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+.stat-cell{
+  background:var(--s1);
+  padding:18px 20px;
+  display:flex;flex-direction:column;gap:4px;
+  border-right:1px solid var(--border);
+}
+.stat-cell:last-child{ border-right:none; }
+.stat-cell-label{ font-size:9px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted); }
+.stat-cell-val{ font-size:24px;font-weight:700;line-height:1;letter-spacing:-0.5px; }
+.stat-cell-sub{ font-size:10px;color:var(--muted2); }
+
+/* Cards grid */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.project-card{
+  background:var(--s1);
+  border-radius:16px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+  position:relative;
+}
+.project-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-md);
+}
+.card-stripe{
+  position:absolute;left:0;top:0;bottom:0;width:3px;
+}
+.card-top{ position:relative;z-index:1;
+  padding:14px 14px 10px 16px;
+  display:flex;flex-direction:column;gap:3px;
+  border-bottom:1px solid var(--border);
+}
+.card-top-row{display:flex;align-items:center;justify-content:space-between;gap:4px;}
+.card-num{ font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--muted);text-transform:uppercase; }
+.card-name{ font-size:13px;font-weight:700;line-height:1.2;letter-spacing:-0.3px; }
+.card-location{ font-size:10px;color:var(--muted2);margin-top:1px;cursor:pointer; }
+.card-status{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:3px 8px;border-radius:20px;font-size:9px;font-weight:600;
+  letter-spacing:0.2px;flex-shrink:0;white-space:nowrap;
+}
+.status-live{ background:rgba(52,199,89,0.12);color:var(--success); }
+.status-ongoing{ background:rgba(255,149,0,0.12);color:#ff9500; }
+.status-upcoming{ background:rgba(0,113,227,0.10);color:var(--accent); }
+.status-done{ background:rgba(134,134,139,0.12);color:var(--muted2); }
+
+.card-prog-wrap{ position:relative;z-index:1;
+  padding:10px 14px 8px 16px;
+  display:flex;flex-direction:column;gap:5px;
+}
+.card-prog-row{display:flex;align-items:center;justify-content:space-between;}
+.card-prog-label{ font-size:9px;font-weight:600;color:var(--muted);letter-spacing:0.3px;text-transform:uppercase; }
+.card-prog-pct{ font-size:14px;font-weight:700;line-height:1;letter-spacing:-0.3px; }
+.progress-bar{ height:5px;background:var(--s3);border-radius:10px;overflow:hidden; }
+.progress-fill{ height:100%;border-radius:10px;transition:width 1.2s cubic-bezier(0.4,0,0.2,1); }
+
+.card-phases{ position:relative;z-index:1; display:flex;gap:3px;padding:0 14px 8px 16px; }
+.phase-dot{ flex:1;height:4px;border-radius:10px;opacity:0.2; }
+.phase-dot.active-phase{ opacity:1; }
+
+.card-phase-labels{ position:relative;z-index:1; display:flex;padding:0 14px 8px 16px;gap:3px; }
+.card-phase-lbl{
+  flex:1;font-size:7px;font-weight:500;color:var(--muted);
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-phase-lbl.active-lbl{ font-weight:700; }
+
+.card-dates{ position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;
+  margin-top:auto;
+}
+.card-date-cell{
+  padding:8px 10px 8px 16px;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.card-date-cell:nth-child(2n){ border-right:none; }
+.card-date-cell:nth-last-child(-n+2){ border-bottom:none; }
+.cd-label{ font-size:8px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;display:block;margin-bottom:2px; }
+.cd-val{ font-size:9px;font-weight:700;display:block; }
+.cd-done{ color:var(--success); }
+.cd-active{ color:var(--accent); }
+.cd-opening{ font-weight:800; }
+
+/* Summary timeline card */
+.summary-card{
+  background:var(--s1);border-radius:16px;
+  box-shadow:var(--shadow-sm);border:1px solid var(--border);
+  padding:24px 28px;
+}
+.section-title{
+  font-size:11px;font-weight:600;letter-spacing:0.3px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:20px;
+}
+.timeline-row{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.tl-label{width:200px;flex-shrink:0;font-size:11px;font-weight:600;letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tl-track{
+  flex:1;height:28px;background:var(--s3);border-radius:8px;
+  position:relative;overflow:visible;
+}
+.tl-grid-month{
+  position:absolute;top:0;bottom:0;width:1px;
+  background:rgba(255,255,255,0.1);pointer-events:none;z-index:1;
+}
+.tl-grid-mid{
+  position:absolute;top:0;bottom:0;width:0;
+  border-left:1px dashed rgba(255,255,255,0.05);pointer-events:none;z-index:1;
+}
+.tl-seg{
+  position:absolute;top:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:700;letter-spacing:0.5px;
+  overflow:hidden;white-space:nowrap;color:rgba(0,0,0,0.6);
+}
+.tl-seg:hover{ opacity:1!important; }
+.tl-today{
+  position:absolute;top:-4px;bottom:-4px;width:2px;
+  background:#ff9f0a;z-index:10;border-radius:1px;
+  animation:breathe 2s ease-in-out infinite;
+}
+.tl-today::after{
+  content:'';
+}
+.tl-opening{
+  position:absolute;top:50%;transform:translateY(-50%) rotate(45deg);
+  width:8px;height:8px;z-index:8;
+}
+.month-axis{display:flex;margin-left:214px;margin-top:4px;margin-bottom:4px;}
+.month-tick{ font-size:9px;font-weight:500;color:var(--muted);letter-spacing:0.5px;flex-shrink:0; }
+
+/* ── GANTT ── */
+.gantt-page{padding:24px 32px;}
+.gantt-controls{
+  display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap;
+}
+.filter-btn{
+  padding:6px 14px;border-radius:20px;font-size:11px;font-weight:500;
+  cursor:pointer;border:1px solid var(--border);
+  background:var(--s1);color:var(--muted2);
+  box-shadow:var(--shadow-sm);
+  font-family:'Inter',sans-serif;
+}
+.filter-btn:hover,.filter-btn.on{ background:var(--s2); color:var(--text); border-color:var(--border2); }
+.filter-btn.on.glo{color:var(--glo);border-color:var(--glo);background:rgba(255,101,53,0.08);}
+.filter-btn.on.shah{color:var(--shah);border-color:var(--shah);background:rgba(0,113,227,0.08);}
+.filter-btn.on.lala{color:var(--lala);border-color:var(--lala);background:rgba(123,97,255,0.08);}
+.filter-btn.on.toppen{color:var(--toppen);border-color:var(--toppen);background:rgba(255,45,85,0.08);}
+.filter-btn.on.bukit{color:var(--bukit);border-color:var(--bukit);background:rgba(52,199,89,0.08);}
+.filter-btn.on.picorp{color:var(--picorp);border-color:var(--picorp);background:rgba(191,90,242,0.08);}
+.filter-btn.on.pastries{color:var(--pastries);border-color:var(--pastries);background:rgba(255,107,53,0.08);}
+
+.gantt-scroll{
+  overflow-x:auto;
+  border-radius:16px;
+  box-shadow:var(--shadow-sm);
+  border:1px solid var(--border);
+  background:var(--s1);
+}
+.gantt-inner{min-width:1000px;}
+
+.gantt-month-header{
+  display:flex;margin-left:220px;
+  border-bottom:1px solid var(--border);
+  background:var(--s2);
+}
+.gm-cell{
+  border-right:1px solid var(--border);
+  padding:8px 12px;
+  font-size:11px;font-weight:700;letter-spacing:0.3px;
+  color:var(--accent);flex-shrink:0;overflow:hidden;white-space:nowrap;
+}
+.gantt-week-header{
+  display:flex;margin-left:220px;
+  border-bottom:1px solid var(--border);
+  background:var(--s2);
+}
+.gw-cell{
+  border-right:1px solid var(--border);
+  padding:4px 6px;
+  font-size:9px;font-weight:500;color:var(--muted);
+  text-align:center;white-space:nowrap;overflow:hidden;flex-shrink:0;
+}
+
+.g-project-header{
+  display:flex;align-items:center;height:40px;
+  background:var(--s2);border-bottom:1px solid var(--border);
+}
+.g-proj-label{
+  width:220px;flex-shrink:0;padding:0 18px;
+  font-size:12px;font-weight:700;letter-spacing:-0.2px;
+  display:flex;align-items:center;gap:8px;
+  background:var(--s2);position:sticky;left:0;z-index:5;
+  border-right:1px solid var(--border);
+}
+.g-proj-bar-area{flex:1;position:relative;height:40px;}
+.g-proj-band{
+  position:absolute;top:50%;transform:translateY(-50%);
+  height:6px;border-radius:10px;opacity:0.2;
+}
+
+.g-phase-row{
+  display:flex;align-items:center;height:30px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;user-select:none;
+}
+.g-phase-row:hover .g-phase-label{ background:var(--s3); }
+.g-phase-label{
+  width:220px;flex-shrink:0;padding:0 12px 0 18px;
+  font-size:10px;font-weight:600;letter-spacing:0.2px;
+  background:var(--s1);position:sticky;left:0;z-index:4;
+  border-right:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+  transition:background 0.15s;
+}
+.g-phase-chevron{
+  margin-left:auto;font-size:10px;color:var(--muted);
+  transition:transform 0.2s;flex-shrink:0;
+}
+.g-phase-chevron.open{ transform:rotate(0deg); }
+.g-phase-chevron.closed{ transform:rotate(-90deg); }
+.g-phase-bar-area{flex:1;position:relative;height:30px;}
+.g-phase-line{
+  position:absolute;top:50%;transform:translateY(-50%);
+  height:3px;border-radius:10px;opacity:0.25;
+}
+
+/* ── DATE CURSOR ── */
+.gantt-scroll{ cursor:crosshair; }
+#gantt-cursor{
+  position:absolute;top:0;bottom:0;width:1px;
+  background:var(--accent);opacity:0;
+  pointer-events:none;z-index:50;
+  transition:opacity 0.1s;
+}
+#gantt-cursor.visible{ opacity:0.7; }
+#gantt-cursor-label{
+  position:fixed;z-index:200;
+  background:var(--text);color:var(--s1);
+  font-size:11px;font-weight:600;
+  padding:5px 10px;border-radius:8px;
+  pointer-events:none;white-space:nowrap;
+  opacity:0;transition:opacity 0.1s;
+  letter-spacing:-0.2px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+#gantt-cursor-label.visible{ opacity:1; }
+
+.g-task-row{
+  display:flex;align-items:center;height:28px;
+  border-bottom:1px solid var(--border);
+  transition:background 0.1s, height 0.15s, opacity 0.15s;
+  overflow:hidden;
+}
+.g-task-row.collapsed{ height:0;border-bottom:none;pointer-events:none;opacity:0; }
+.g-task-row:not(.collapsed):hover{ background:var(--s2); }
+.g-task-label{
+  width:220px;flex-shrink:0;padding:0 14px 0 30px;
+  font-size:10px;font-weight:400;color:var(--muted2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:var(--s1);position:sticky;left:0;z-index:3;
+  border-right:1px solid var(--border);
+  height:100%;display:flex;align-items:center;
+}
+.g-bar-area{flex:1;position:relative;height:28px;}
+.g-bar{
+  position:absolute;top:50%;transform:translateY(-50%);
+  height:12px;border-radius:6px;
+  opacity:0.75;transition:opacity 0.15s, height 0.15s;
+  cursor:pointer;
+}
+.g-bar:hover{ opacity:1;height:16px; }
+.g-today{
+  position:absolute;top:0;bottom:0;width:2px;
+  background:#ff9f0a;opacity:0.9;z-index:20;pointer-events:none;border-radius:1px;
+  animation:breathe 2s ease-in-out infinite;
+}
+
+/* Month grid lines */
+.g-grid-overlay{
+  position:absolute;top:0;bottom:0;left:220px;right:0;
+  pointer-events:none;z-index:1;
+}
+.g-grid-line{
+  position:absolute;top:0;bottom:0;width:1px;pointer-events:none;
+}
+.g-grid-month{
+  background:rgba(255,255,255,0.07);
+}
+.g-grid-mid{
+  background:rgba(255,255,255,0.03);
+  border-left:1px dashed rgba(255,255,255,0.05);
+  width:0;
+}
+.g-milestone-row{
+  display:flex;align-items:center;height:24px;
+  border-bottom:1px solid var(--border);
+}
+.g-ms-label{
+  width:220px;flex-shrink:0;padding:0 14px 0 18px;
+  font-size:10px;font-weight:600;color:var(--accent);
+  background:var(--s1);position:sticky;left:0;z-index:3;
+  border-right:1px solid var(--border);
+  height:100%;display:flex;align-items:center;
+}
+.g-ms-bar-area{flex:1;position:relative;height:24px;}
+.g-diamond{
+  position:absolute;top:50%;transform:translate(-50%,-50%) rotate(45deg);
+  width:9px;height:9px;z-index:5;border-radius:2px;
+}
+
+/* ── PROJECT STATUS ── */
+.status-page{padding:28px 32px;}
+.status-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.status-proj-card{
+  background:var(--s1);border-radius:14px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;display:flex;align-items:stretch;
+}
+.spc-header{
+  padding:16px 20px;border-right:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  width:230px;flex-shrink:0;
+}
+.spc-stripe{width:4px;height:36px;border-radius:4px;flex-shrink:0;}
+.spc-info{flex:1;min-width:0;}
+.spc-name{ font-size:13px;font-weight:700;letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.spc-sub{ font-size:10px;color:var(--muted);margin-top:3px; }
+.spc-pct{ font-size:22px;font-weight:700;line-height:1;letter-spacing:-0.5px;flex-shrink:0; }
+
+.spc-body{padding:16px 20px;flex:1;display:flex;align-items:center;gap:20px;}
+.spc-phases{flex:1;display:flex;flex-direction:column;gap:8px;}
+.phase-progress-row{display:flex;align-items:center;gap:12px;}
+.ppr-top{display:flex;justify-content:space-between;font-size:10px;width:170px;flex-shrink:0;}
+.ppr-name{ color:var(--muted2);white-space:nowrap;font-weight:500; }
+.ppr-stat{ font-weight:700;letter-spacing:-0.2px; }
+.ppr-bar{ flex:1;height:6px;background:var(--s3);border-radius:10px;overflow:hidden; }
+.ppr-fill{ height:100%;border-radius:10px; }
+
+.next-up{
+  width:190px;flex-shrink:0;
+  padding-left:20px;border-left:1px solid var(--border);
+}
+.next-up-label{ font-size:9px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px; }
+.next-up-item{ font-size:12px;font-weight:600;letter-spacing:-0.2px; }
+.next-up-days{ font-size:11px;color:var(--accent);margin-top:3px;font-weight:500; }
+
+/* Overlap card */
+.overlap-card{
+  background:var(--s1);border-radius:14px;
+  border:1px solid rgba(0,113,227,0.2);
+  box-shadow:var(--shadow-sm);
+  padding:20px 24px;
+}
+.oc-title{
+  font-size:11px;font-weight:600;letter-spacing:0.3px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.oc-row{
+  display:flex;align-items:center;gap:16px;
+  padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;
+}
+.oc-row:last-child{ border-bottom:none; }
+.oc-dots{display:flex;gap:4px;}
+.oc-dot{width:8px;height:8px;border-radius:50%;}
+.oc-desc{flex:1;color:var(--muted2);font-weight:400;}
+.oc-period{font-size:11px;font-weight:600;color:var(--text);}
+
+/* ── TOOLTIP ── */
+.tooltip{
+  position:fixed;z-index:1000;
+  background:var(--s1);border:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+  padding:12px 16px;border-radius:12px;
+  font-size:12px;pointer-events:none;
+  opacity:0;transition:opacity 0.15s;
+  max-width:230px;
+}
+.tooltip.show{opacity:1;}
+.tt-name{font-weight:700;margin-bottom:4px;letter-spacing:-0.2px;}
+.tt-phase{font-size:10px;font-weight:500;color:var(--muted);margin-bottom:8px;}
+.tt-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted2);}
+.tt-val{color:var(--text);font-weight:600;}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(10px);animation:fadeUp 0.4s ease forwards;}
+@keyframes fadeUp{to{opacity:1;transform:none;}}
+.stagger-1{animation-delay:0.05s;}
+.stagger-2{animation-delay:0.10s;}
+.stagger-3{animation-delay:0.15s;}
+.stagger-4{animation-delay:0.20s;}
+.stagger-5{animation-delay:0.25s;}
+.count-up{display:inline-block;}
+
+/* ── FINANCIAL STATUS ── */
+.costings-page{padding:28px 32px;}
+.cost-summary-strip{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:0;background:var(--s1);
+  border-radius:16px;border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;margin-bottom:24px;
+}
+.cost-summary-cell{
+  background:var(--s1);padding:20px 24px;
+  display:flex;flex-direction:column;gap:4px;
+  border-right:1px solid var(--border);
+}
+.cost-summary-cell:last-child{ border-right:none; }
+.csc-label{ font-size:9px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted); }
+.csc-val{ font-size:22px;font-weight:700;line-height:1;letter-spacing:-0.5px; }
+.csc-sub{ font-size:11px;color:var(--muted2); }
+
+.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.cost-card{
+  background:var(--s1);border-radius:16px;
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.cost-card-header{
+  padding:18px 20px 14px;border-bottom:1px solid var(--border);position:relative;
+}
+.cost-card-stripe{position:absolute;top:0;left:0;right:0;height:3px;}
+.cost-card-label{ font-size:9px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;color:var(--muted);margin-top:8px;margin-bottom:4px; }
+.cost-card-name{ font-size:15px;font-weight:700;letter-spacing:-0.3px; }
+.cost-card-budget{ font-size:11px;color:var(--muted2);margin-top:4px; }
+.cost-card-body{padding:18px 20px;}
+.cost-big-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;}
+.cost-spent-label{ font-size:10px;color:var(--muted);font-weight:500; }
+.cost-spent-val{ font-size:22px;font-weight:700;line-height:1;letter-spacing:-0.5px; }
+.cost-remaining{text-align:right;}
+.cost-rem-label{ font-size:9px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.3px; }
+.cost-rem-val{ font-size:13px;font-weight:700;letter-spacing:-0.2px; }
+.cost-track{ height:6px;background:var(--s3);border-radius:10px;overflow:hidden;margin-bottom:6px; }
+.cost-fill{ height:100%;border-radius:10px;transition:width 1s ease; }
+
+/* Actual spend bar */
+.cost-actual-wrap{ margin-bottom:14px; }
+.cost-bar-row{ display:flex;align-items:center;gap:8px;margin-bottom:4px; }
+.cost-bar-label{ font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;width:58px;flex-shrink:0; }
+.cost-bar-track{ flex:1;height:6px;background:var(--s3);border-radius:10px;overflow:hidden; }
+.cost-bar-fill{ height:100%;border-radius:10px;transition:width 1s ease; }
+.cost-bar-val{ font-size:10px;font-weight:600;width:56px;text-align:right;flex-shrink:0; }
+.cost-actual-edit{
+  display:flex;align-items:center;gap:6px;margin-top:6px;
+}
+.cost-actual-input{
+  background:var(--s2);border:1px solid var(--border);color:var(--text);
+  font-family:'Inter',sans-serif;font-size:11px;padding:5px 10px;
+  border-radius:8px;outline:none;flex:1;min-width:0;
+}
+.cost-actual-input:focus{ border-color:var(--accent); }
+.cost-actual-save{
+  background:var(--accent);border:none;color:#fff;
+  font-family:'Inter',sans-serif;font-size:10px;font-weight:600;
+  padding:5px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.cost-actual-save:hover{ opacity:0.85; }
+.cost-variance{
+  display:flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:600;margin-top:2px;
+}
+.cost-phase-breakdown{ border-top:1px solid var(--border);padding-top:14px; }
+.cpb-title{ font-size:9px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px; }
+.cpb-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.cpb-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.cpb-name{ font-size:11px;color:var(--muted2);flex:1;font-weight:400; }
+.cpb-bar-wrap{ width:80px;height:4px;background:var(--s3);border-radius:10px;overflow:hidden; }
+.cpb-bar-fill{ height:100%;border-radius:10px; }
+.cpb-amount{ font-size:10px;font-weight:600;color:var(--text);width:70px;text-align:right; }
+.cpb-pct{ font-size:10px;color:var(--muted);width:28px;text-align:right; }
+
+/* Portfolio */
+.portfolio-card{
+  background:var(--s1);border-radius:16px;
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  padding:24px 28px;margin-bottom:24px;
+}
+.port-chart{display:flex;flex-direction:column;gap:12px;margin-top:16px;}
+.port-row{display:flex;align-items:center;gap:12px;}
+.port-label{ width:150px;flex-shrink:0;font-size:12px;font-weight:600;letter-spacing:-0.2px; }
+.port-track{ flex:1;height:24px;background:var(--s3);border-radius:8px;position:relative;overflow:hidden; }
+.port-spent{ position:absolute;top:0;left:0;bottom:0;border-radius:8px;display:flex;align-items:center;padding-left:10px; }
+.port-spent-txt{ font-size:9px;font-weight:700;color:rgba(0,0,0,0.65);white-space:nowrap;overflow:hidden; }
+.port-budget-line{ position:absolute;top:0;bottom:0;width:2px;background:rgba(0,0,0,0.2); }
+.port-vals{width:180px;text-align:right;flex-shrink:0;}
+.port-val-spent{ font-size:11px;font-weight:700; }
+.port-val-budget{ font-size:10px;color:var(--muted); }
+
+.cost-warning{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:20px;font-size:9px;font-weight:600;letter-spacing:0.2px;
+  margin-top:4px;
+}
+.cw-on-track{ background:rgba(52,199,89,0.12);color:var(--success); }
+.cw-watch{ background:rgba(255,149,0,0.12);color:var(--warn); }
+.cw-over{ background:rgba(255,59,48,0.12);color:var(--danger); }
+.cw-pending{ background:var(--s3);color:var(--muted); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--s4);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);}
+
+/* ── TASK CHECKLIST ── */
+.tasks-page{padding:24px 28px;}
+.tck-summary{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  gap:0;background:var(--s1);
+  border-radius:16px;border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;margin-bottom:20px;
+}
+.tck-sum-cell{
+  background:var(--s1);padding:16px 20px;
+  display:flex;flex-direction:column;gap:4px;
+  border-right:1px solid var(--border);
+}
+.tck-sum-cell:last-child{ border-right:none; }
+.tck-sum-label{ font-size:9px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted); }
+.tck-sum-val{ font-size:22px;font-weight:700;line-height:1.1;letter-spacing:-0.5px; }
+.tck-sum-sub{ font-size:10px;color:var(--muted2); }
+
+.tck-controls{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.tck-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;}
+.tck-actions{display:flex;gap:6px;margin-left:auto;}
+.task-filter-select{
+  background:var(--s1);border:1px solid var(--border);color:var(--text);
+  font-family:'Inter',sans-serif;font-size:12px;padding:8px 12px;
+  border-radius:10px;cursor:pointer;outline:none;
+  box-shadow:var(--shadow-sm);
+}
+.task-filter-select:focus{ border-color:var(--accent); }
+.task-search{
+  background:var(--s1);border:1px solid var(--border);color:var(--text);
+  font-family:'Inter',sans-serif;font-size:12px;padding:8px 14px;
+  border-radius:10px;outline:none;flex:1;min-width:200px;max-width:320px;
+  box-shadow:var(--shadow-sm);
+}
+.task-search:focus{ border-color:var(--accent); }
+.tck-btn{
+  border:none;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;
+  padding:8px 16px;border-radius:10px;cursor:pointer;white-space:nowrap;
+  transition:opacity 0.15s,transform 0.1s;
+}
+.tck-btn:hover{ opacity:0.85;transform:scale(0.98); }
+.tck-btn-success{ background:var(--success);color:#fff; }
+.tck-btn-muted{ background:var(--s3);color:var(--muted2);border:1px solid var(--border); }
+
+.tck-table-wrap{
+  background:var(--s1);border-radius:16px;
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  overflow:auto;max-height:calc(100vh - 300px);
+}
+.tck-table{width:100%;border-collapse:collapse;min-width:1100px;}
+.tck-table thead{position:sticky;top:0;z-index:10;}
+.tck-table th{
+  padding:12px 14px;text-align:left;
+  font-size:9px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;
+  color:var(--muted);background:var(--s2);border-bottom:1px solid var(--border);
+  white-space:nowrap;cursor:pointer;user-select:none;
+}
+.tck-table th:hover{ color:var(--text); }
+.sort-arrow{margin-left:3px;opacity:0.35;font-size:9px;}
+.tck-table th.sorted .sort-arrow{opacity:1;color:var(--accent);}
+.tck-th-check{width:38px;cursor:default!important;}
+.tck-th-num{width:36px;cursor:default!important;}
+.tck-th-task{min-width:200px;}
+.tck-th-actions{width:180px;cursor:default!important;}
+.tck-table td{
+  padding:10px 14px;border-bottom:1px solid var(--border);
+  font-size:12px;vertical-align:middle;
+}
+.tck-table tr:last-child td{border-bottom:none;}
+.tck-table tr.tck-row:hover td{ background:var(--s2); }
+.tck-table tr.tck-row.is-done td{ opacity:0.5; }
+
+.tck-checkbox{
+  width:18px;height:18px;border-radius:6px;
+  border:1.5px solid var(--border2);
+  background:transparent;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s;margin:auto;
+}
+.tck-checkbox.checked{ border-color:var(--success);background:var(--success); }
+.tck-checkbox.checked::after{ content:'✓';font-size:10px;color:#fff;font-weight:700; }
+.tck-row-num{ font-size:10px;font-weight:500;color:var(--muted);text-align:center; }
+.tck-task-name{ font-size:12px;font-weight:600; }
+.tck-task-name.done{ text-decoration:line-through;color:var(--muted); }
+
+.tck-proj-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;white-space:nowrap;
+}
+.tck-phase-badge{
+  display:inline-block;padding:3px 9px;border-radius:20px;
+  font-size:9px;font-weight:600;white-space:nowrap;
+}
+.tck-status{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;white-space:nowrap;
+}
+.tck-s-done{ background:rgba(52,199,89,0.12);color:var(--success); }
+.tck-s-active{ background:rgba(0,113,227,0.10);color:var(--accent); }
+.tck-s-pending{ background:var(--s3);color:var(--muted); }
+
+.tck-pic-name{ font-size:12px;font-weight:600; }
+.tck-pic-name.unassigned{ color:var(--muted);font-style:italic;font-weight:400; }
+.tck-company{ font-size:10px;color:var(--muted2);margin-top:2px; }
+
+.tck-docs{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.tck-doc-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--s2);border:1px solid var(--border);border-radius:8px;
+  padding:3px 8px;font-size:10px;color:var(--text);cursor:pointer;
+  transition:background 0.15s;max-width:130px;overflow:hidden;
+}
+.tck-doc-chip:hover{ background:var(--s3); }
+.tck-doc-chip .doc-icon{font-size:11px;flex-shrink:0;}
+.tck-doc-chip .doc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tck-doc-chip .doc-remove{
+  font-size:10px;color:var(--muted);margin-left:2px;flex-shrink:0;cursor:pointer;opacity:0.6;
+}
+.tck-doc-chip .doc-remove:hover{opacity:1;color:var(--danger);}
+.tck-doc-add{
+  display:inline-flex;align-items:center;gap:3px;
+  background:none;border:1.5px dashed var(--border2);border-radius:8px;
+  padding:3px 8px;font-size:10px;color:var(--muted);cursor:pointer;transition:all 0.15s;white-space:nowrap;
+}
+.tck-doc-add:hover{ border-color:var(--accent);color:var(--accent); }
+.tck-file-input{display:none;}
+
+.tck-action-btns{display:flex;gap:5px;align-items:center;}
+.tck-edit-btn{
+  background:var(--s2);border:1px solid var(--border);color:var(--muted2);
+  font-family:'Inter',sans-serif;font-size:10px;font-weight:500;
+  padding:5px 12px;border-radius:8px;cursor:pointer;transition:all 0.15s;white-space:nowrap;
+}
+.tck-edit-btn:hover{ border-color:var(--accent);color:var(--accent);background:var(--accent-light); }
+.tck-save-btn{
+  background:var(--accent);border:none;color:#fff;
+  font-family:'Inter',sans-serif;font-size:10px;font-weight:600;
+  padding:5px 14px;border-radius:8px;cursor:pointer;
+}
+.tck-cancel-btn{
+  background:var(--s2);border:1px solid var(--border);color:var(--muted2);
+  font-family:'Inter',sans-serif;font-size:10px;padding:5px 12px;border-radius:8px;cursor:pointer;
+}
+
+.tck-edit-wrap{display:flex;flex-direction:column;gap:4px;}
+.tck-inline-input{
+  background:var(--s2);border:1px solid var(--border);color:var(--text);
+  font-family:'Inter',sans-serif;font-size:11px;padding:5px 10px;
+  border-radius:8px;outline:none;width:150px;
+}
+.tck-inline-input:focus{ border-color:var(--accent); }
+.tck-inline-label{ font-size:8px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted);margin-bottom:1px; }
+.tck-empty{ padding:60px;text-align:center;color:var(--muted);font-size:13px; }
+
+.tck-proj-group-header td{
+  background:var(--s2);border-bottom:1px solid var(--border);
+  padding:10px 14px;cursor:pointer;user-select:none;
+}
+.tck-proj-group-header:hover td{ background:var(--s3); }
+.tck-phase-group-header td{
+  background:rgba(0,0,0,0.02);border-bottom:1px solid var(--border);
+  padding:8px 14px;cursor:pointer;user-select:none;
+}
+.tck-phase-group-header:hover td{ background:var(--s3); }
+.tck-task-row td{ padding-left:56px; }
+
+/* Doc modal */
+.doc-modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:1000;
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);
+}
+.doc-modal-overlay.show{display:flex;}
+.doc-modal{
+  background:var(--s1);border:1px solid var(--border);border-radius:20px;
+  box-shadow:var(--shadow-lg);
+  width:80vw;max-width:960px;max-height:90vh;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.doc-modal-header{
+  padding:18px 22px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.doc-modal-title{ font-size:14px;font-weight:700;letter-spacing:-0.2px; }
+.doc-modal-close{
+  background:var(--s3);border:none;color:var(--muted2);font-size:14px;
+  cursor:pointer;width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s;
+}
+.doc-modal-close:hover{ background:var(--s4);color:var(--text); }
+.doc-modal-body{
+  flex:1;overflow:auto;padding:24px;
+  display:flex;align-items:center;justify-content:center;
+}
+.doc-modal-body img{ max-width:100%;max-height:60vh;border-radius:10px;object-fit:contain; }
+.doc-modal-body .doc-preview-unsupported{ color:var(--muted);font-size:13px;text-align:center; }
+/* ── MAP MODAL ── */
+.map-modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.map-modal-overlay.show{ display:flex; }
+.map-modal{
+  background:var(--s1);border:1px solid var(--border);border-radius:20px;
+  box-shadow:var(--shadow-lg);
+  width:min(720px,92vw);overflow:hidden;
+  display:flex;flex-direction:column;
+  animation:fadeIn 0.2s ease;
+}
+.map-modal-header{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.map-modal-dot{ width:10px;height:10px;border-radius:50%;flex-shrink:0; }
+.map-modal-titles{ flex:1;min-width:0; }
+.map-modal-name{ font-size:14px;font-weight:700;letter-spacing:-0.2px; }
+.map-modal-addr{ font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.map-modal-close{
+  background:var(--s3);border:none;color:var(--muted2);font-size:14px;
+  cursor:pointer;width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.map-modal-close:hover{ background:var(--s4);color:var(--text); }
+.map-modal iframe{ width:100%;height:420px;border:none;display:block; }
+.map-modal-footer{
+  padding:12px 20px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.map-open-link{
+  font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;
+  display:flex;align-items:center;gap:5px;
+}
+.map-open-link:hover{ opacity:0.75; }
+.card-location{
+  font-size:10px;color:var(--muted2);margin-top:1px;
+  cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+}
+.card-location:hover{ color:var(--accent); }
+
+/* ── AUDIO PLAYER ── */
+.audio-player{
+  display:flex;align-items:center;gap:8px;
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:20px;padding:5px 12px 5px 8px;
+  cursor:pointer;user-select:none;
+}
+.audio-btn{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--accent);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:#fff;flex-shrink:0;
+  transition:transform 0.15s,background 0.2s;
+}
+.audio-btn:hover{ transform:scale(1.1); }
+.audio-info{ display:flex;flex-direction:column;gap:1px; }
+.audio-title{ font-size:10px;font-weight:700;color:var(--text);letter-spacing:-0.1px;white-space:nowrap; }
+.audio-artist{ font-size:9px;color:var(--muted);white-space:nowrap; }
+.audio-bars{
+  display:flex;align-items:flex-end;gap:2px;height:14px;
+  margin-left:4px;
+}
+.audio-bar{
+  width:3px;background:var(--accent);border-radius:1px;
+  animation:none;
+  height:4px;transition:height 0.1s;
+}
+.audio-bar.playing{ animation:audioBar var(--dur, 0.8s) ease-in-out infinite alternate; }
+@keyframes audioBar{ from{height:3px} to{height:14px} }
+
+@keyframes breathe{
+  0%,100%{ opacity:1; }
+  50%{ opacity:0.25; }
+}
+.blink-completed{
+  animation: breathe 2s ease-in-out infinite;
+}
+</style>
+<body>
+
+<!-- MAP MODAL -->
+<div class="map-modal-overlay" id="mapModalOverlay" onclick="if(event.target===this)closeMap()">
+  <div class="map-modal">
+    <div class="map-modal-header">
+      <div class="map-modal-dot" id="mapModalDot"></div>
+      <div class="map-modal-titles">
+        <div class="map-modal-name" id="mapModalName"></div>
+        <div class="map-modal-addr" id="mapModalAddr"></div>
+      </div>
+      <button class="map-modal-close" onclick="closeMap()">✕</button>
+    </div>
+    <iframe id="mapModalIframe" src="" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-modal-footer">
+      <span style="font-size:11px;color:var(--muted);">📍 Project Location</span>
+      <a class="map-open-link" id="mapOpenLink" href="#" target="_blank">Open in Google Maps ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-brand-dot"></div>
+    MOKKYS — PROJECT DASHBOARD
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab" onclick="setPage('completed')">Company Summary</button>
+    <button class="nav-tab active" onclick="setPage('overview')">Project Timeline</button>
+    <button class="nav-tab" onclick="setPage('gantt')">Gantt Chart</button>
+    <button class="nav-tab" onclick="setPage('status')">Project Progress</button>
+    <button class="nav-tab" onclick="setPage('costings')">Financial Status</button>
+    <button class="nav-tab" onclick="setPage('tasks')">Task Checklist</button>
+  </div>
+  <div class="nav-right">
+    <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+
+    <div class="nav-datetime">
+      <div id="clock">--:-- --</div>
+      <div id="date-display">--- · -- --- ----</div>
+    </div>
+    <div class="mode-toggle" onclick="toggleMode()" id="modeToggle">
+      <span class="mode-toggle-icon" id="modeIcon">☀️</span>
+      <span id="modeLabel">DAYLIGHT</span>
+    </div>
+  </div>
+</nav>
+
+<div class="tooltip" id="tooltip">
+  <div class="tt-name" id="tt-name"></div>
+  <div class="tt-phase" id="tt-phase"></div>
+  <div class="tt-row"><span>Start</span><span class="tt-val" id="tt-start"></span></div>
+  <div class="tt-row"><span>End</span><span class="tt-val" id="tt-end"></span></div>
+  <div class="tt-row"><span>Duration</span><span class="tt-val" id="tt-dur"></span></div>
+</div>
+
+<!-- ══════════════════ OVERVIEW PAGE ══════════════════ -->
+<div class="page active" id="page-overview">
+<div class="overview-grid">
+
+  <!-- SUMMARY TIMELINE -->
+  <div class="summary-card fade-up stagger-2" style="margin-bottom:24px;">
+    <div class="section-title">▸ Master Timeline Overview</div>
+    <div id="summary-timeline"></div>
+  </div>
+<div id="tl-cursor-label" style="position:fixed;z-index:300;pointer-events:none;background:var(--text);color:var(--s1);font-size:11px;font-weight:700;font-family:'Inter',sans-serif;padding:5px 11px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity 0.1s;box-shadow:0 4px 14px rgba(0,0,0,0.25);letter-spacing:-0.2px;"></div>
+
+  <!-- PROJECT CARDS — 5×2 compact grid -->
+  <!-- COMPLETED LIVE NOW -->
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+    <span style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted2);white-space:nowrap;">✓ Completed Live Now</span>
+    <div style="flex:1;height:1px;background:var(--border);"></div>
+  </div>
+  <div class="cards-grid" id="completedCardsGrid">
+    <!-- 1. (WPC) Warehouse Office -->
+    <div class="project-card fade-up">
+      <div class="card-stripe" style="background:var(--picorp)"></div>
+      <div class="card-top">
+        <div class="card-top-row">
+          <span class="card-num">01 · (OBJ) Outlet Bukit Jelutong</span>
+          <span class="card-status status-live blink-completed" id="picorp-status">● LIVE</span>
+        </div>
+        <div class="card-name" style="color:var(--picorp)">(WPC) Warehouse Office</div>
+        <div class="card-location" onclick="openMap('picorp')">📍 Mercu WPC, Shah Alam</div>
+      </div>
+      <div class="card-prog-wrap">
+        <div class="card-prog-row">
+          <span class="card-prog-label" id="picorp-phase-name">OVERALL</span>
+          <span class="card-prog-pct" id="picorp-pct" style="color:var(--picorp)">—%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="picorp-bar" style="background:var(--picorp);width:0%"></div></div>
+      </div>
+      <div class="card-phases">
+        <div class="phase-dot active-phase" id="picorp-c1" style="background:var(--p1)"></div>
+        <div class="phase-dot active-phase" id="picorp-c2" style="background:var(--p5)"></div>
+        <div class="phase-dot active-phase" id="picorp-c3" style="background:var(--p2)"></div>
+        <div class="phase-dot active-phase" id="picorp-c4" style="background:var(--p3)"></div>
+        <div class="phase-dot active-phase" id="picorp-c5" style="background:var(--p4)"></div>
+      </div>
+      <div class="card-phase-labels">
+        <span class="card-phase-lbl" style="color:var(--p1)">Design</span>
+        <span class="card-phase-lbl" style="color:var(--p5)">Procure</span>
+        <span class="card-phase-lbl" style="color:var(--p2)">Build</span>
+        <span class="card-phase-lbl" style="color:var(--p3)">Fit-Out</span>
+        <span class="card-phase-lbl" style="color:var(--p4)">Training</span>
+      </div>
+      <div class="card-dates">
+        <div class="card-date-cell"><span class="cd-label">Design Start</span><span class="cd-val cd-done" id="picorp-ms1">30 Dec 2025</span></div>
+        <div class="card-date-cell"><span class="cd-label">Construction</span><span class="cd-val cd-done" id="picorp-ms2">27 Jan 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Training</span><span class="cd-val cd-done" id="picorp-ms3">18 Mar 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Grand Opening</span><span class="cd-val cd-opening" style="color:var(--picorp)">23 Mar 2026</span></div>
+      </div>
+    </div>
+
+    <!-- 2. (CSE) Central Kitchen S6 — LIVE since 01 May 2026 -->
+    <div class="project-card fade-up">
+      <div class="card-stripe" style="background:var(--pastries)"></div>
+      <div class="card-top">
+        <div class="card-top-row">
+          <span class="card-num">02 · Seksyen 6</span>
+          <span class="card-status status-live blink-completed" id="pastries-status">● LIVE</span>
+        </div>
+        <div class="card-name" style="color:var(--pastries)">(CSE) Central Kitchen S6</div>
+        <div class="card-location" onclick="openMap('pastries')">📍 7-Eleven, Shah Alam</div>
+      </div>
+      <div class="card-prog-wrap">
+        <div class="card-prog-row">
+          <span class="card-prog-label" id="pastries-phase-name">OVERALL</span>
+          <span class="card-prog-pct" id="pastries-pct" style="color:var(--pastries)">—%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="pastries-bar" style="background:var(--pastries);width:0%"></div></div>
+      </div>
+      <div class="card-phases">
+        <div class="phase-dot active-phase" id="pastries-c1" style="background:var(--p1)"></div>
+        <div class="phase-dot active-phase" id="pastries-c2" style="background:var(--p5)"></div>
+        <div class="phase-dot active-phase" id="pastries-c3" style="background:var(--p2)"></div>
+        <div class="phase-dot active-phase" id="pastries-c4" style="background:var(--p3)"></div>
+        <div class="phase-dot active-phase" id="pastries-c5" style="background:var(--p4)"></div>
+      </div>
+      <div class="card-phase-labels">
+        <span class="card-phase-lbl" style="color:var(--p1)">Design</span>
+        <span class="card-phase-lbl" style="color:var(--p5)">Procure</span>
+        <span class="card-phase-lbl" style="color:var(--p2)">Build</span>
+        <span class="card-phase-lbl" style="color:var(--p3)">Fit-Out</span>
+        <span class="card-phase-lbl" style="color:var(--p4)">Training</span>
+      </div>
+      <div class="card-dates">
+        <div class="card-date-cell"><span class="cd-label">Design Start</span><span class="cd-val cd-done" id="pastries-ms1">30 Dec 2025</span></div>
+        <div class="card-date-cell"><span class="cd-label">Construction</span><span class="cd-val cd-done" id="pastries-ms2">27 Jan 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Training</span><span class="cd-val cd-done" id="pastries-ms3">26 Apr 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Grand Opening</span><span class="cd-val cd-opening" style="color:var(--pastries)">01 May 2026</span></div>
+      </div>
+    </div>
+
+    <!-- 3. (OGD) Outlet Glo TTDI — LIVE since 15 May 2026 -->
+    <div class="project-card fade-up">
+      <div class="card-stripe" style="background:var(--glo)"></div>
+      <div class="card-top">
+        <div class="card-top-row">
+          <span class="card-num">04 · TTDI, KL</span>
+          <span class="card-status status-live blink-completed" id="glo-status">● LIVE</span>
+        </div>
+        <div class="card-name" style="color:var(--glo)">(OGD) Outlet Glo TTDI</div>
+        <div class="card-location" onclick="openMap('glo')">📍 Glo Damansara, KL</div>
+      </div>
+      <div class="card-prog-wrap">
+        <div class="card-prog-row">
+          <span class="card-prog-label" id="glo-phase-name">OVERALL</span>
+          <span class="card-prog-pct" id="glo-pct" style="color:var(--glo)">—%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="glo-bar" style="background:var(--glo);width:0%"></div></div>
+      </div>
+      <div class="card-phases">
+        <div class="phase-dot active-phase" id="glo-c1" style="background:var(--p1)"></div>
+        <div class="phase-dot active-phase" id="glo-c2" style="background:var(--p5)"></div>
+        <div class="phase-dot active-phase" id="glo-c3" style="background:var(--p2)"></div>
+        <div class="phase-dot active-phase" id="glo-c4" style="background:var(--p3)"></div>
+        <div class="phase-dot active-phase" id="glo-c5" style="background:var(--p4)"></div>
+      </div>
+      <div class="card-phase-labels">
+        <span class="card-phase-lbl" style="color:var(--p1)">Design</span>
+        <span class="card-phase-lbl" style="color:var(--p5)">Procure</span>
+        <span class="card-phase-lbl" style="color:var(--p2)">Build</span>
+        <span class="card-phase-lbl" style="color:var(--p3)">Fit-Out</span>
+        <span class="card-phase-lbl" style="color:var(--p4)">Training</span>
+      </div>
+      <div class="card-dates">
+        <div class="card-date-cell"><span class="cd-label">Design Start</span><span class="cd-val cd-done" id="glo-ms1">01 Jan 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Construction</span><span class="cd-val cd-done" id="glo-ms2">01 Mar 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Training</span><span class="cd-val cd-done" id="glo-ms3">11 May 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Grand Opening</span><span class="cd-val cd-opening" style="color:var(--glo)">15 May 2026</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- UNDER CONSTRUCTION -->
+  <div style="display:flex;align-items:center;gap:12px;margin:16px 0 8px;">
+    <span style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--success);white-space:nowrap;">● Under Construction</span>
+    <div style="flex:1;height:1px;background:var(--border);"></div>
+  </div>
+  <div class="cards-grid" id="constructionCardsGrid">
+    <!-- 1. (OPT) Outlet Plaza TUAH -->
+    <div class="project-card fade-up">
+      <div class="card-stripe" style="background:var(--lala)"></div>
+      <div class="card-top">
+        <div class="card-top-row">
+          <span class="card-num">05 · Bukit Bintang</span>
+          <span class="card-status status-ongoing" id="lala-status">● ON GOING</span>
+        </div>
+        <div class="card-name" style="color:var(--lala)">(OPT) Outlet Plaza TUAH</div>
+        <div class="card-location" onclick="openMap('lala')">📍 Plaza Tuah 1895, KL</div>
+      </div>
+      <div class="card-prog-wrap">
+        <div class="card-prog-row">
+          <span class="card-prog-label" id="lala-phase-name">OVERALL</span>
+          <span class="card-prog-pct" id="lala-pct" style="color:var(--lala)">—%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="lala-bar" style="background:var(--lala);width:0%"></div></div>
+      </div>
+      <div class="card-phases">
+        <div class="phase-dot active-phase" id="lala-c1" style="background:var(--p1)"></div>
+        <div class="phase-dot active-phase" id="lala-c2" style="background:var(--p5)"></div>
+        <div class="phase-dot active-phase" id="lala-c3" style="background:var(--p2)"></div>
+        <div class="phase-dot" id="lala-c4" style="background:var(--p3)"></div>
+        <div class="phase-dot" id="lala-c5" style="background:var(--p4)"></div>
+      </div>
+      <div class="card-phase-labels">
+        <span class="card-phase-lbl" style="color:var(--p1)">Design</span>
+        <span class="card-phase-lbl" style="color:var(--p5)">Procure</span>
+        <span class="card-phase-lbl" style="color:var(--p2)">Build</span>
+        <span class="card-phase-lbl" style="color:var(--p3)">Fit-Out</span>
+        <span class="card-phase-lbl" style="color:var(--p4)">Training</span>
+      </div>
+      <div class="card-dates">
+        <div class="card-date-cell"><span class="cd-label">Design Start</span><span class="cd-val cd-done" id="lala-ms1">01 Feb 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Construction</span><span class="cd-val cd-active" id="lala-ms2">23 Apr 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Training</span><span class="cd-val" id="lala-ms3">11 Jun 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Grand Opening</span><span class="cd-val cd-opening" style="color:var(--lala)">16 Jun 2026</span></div>
+      </div>
+    </div>
+
+    <!-- 2. (OEB) Outlet PKNS Seksyen 14 -->
+    <div class="project-card fade-up">
+      <div class="card-stripe" style="background:var(--shah)"></div>
+      <div class="card-top">
+        <div class="card-top-row">
+          <span class="card-num">07 · Shah Alam</span>
+          <span class="card-status status-ongoing" id="shah-status">● ON GOING</span>
+        </div>
+        <div class="card-name" style="color:var(--shah)">(OEB) Outlet PKNS Seksyen 14</div>
+        <div class="card-location" onclick="openMap('shah')">📍 Seksyen 14, Shah Alam</div>
+      </div>
+      <div class="card-prog-wrap">
+        <div class="card-prog-row">
+          <span class="card-prog-label" id="shah-phase-name">OVERALL</span>
+          <span class="card-prog-pct" id="shah-pct" style="color:var(--shah)">—%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="shah-bar" style="background:var(--shah);width:0%"></div></div>
+      </div>
+      <div class="card-phases">
+        <div class="phase-dot active-phase" id="shah-c1" style="background:var(--p1)"></div>
+        <div class="phase-dot active-phase" id="shah-c2" style="background:var(--p5)"></div>
+        <div class="phase-dot active-phase" id="shah-c3" style="background:var(--p2)"></div>
+        <div class="phase-dot" id="shah-c4" style="background:var(--p3)"></div>
+        <div class="phase-dot" id="shah-c5" style="background:var(--p4)"></div>
+      </div>
+      <div class="card-phase-labels">
+        <span class="card-phase-lbl" style="color:var(--p1)">Design</span>
+        <span class="card-phase-lbl" style="color:var(--p5)">Procure</span>
+        <span class="card-phase-lbl" style="color:var(--p2)">Build</span>
+        <span class="card-phase-lbl" style="color:var(--p3)">Fit-Out</span>
+        <span class="card-phase-lbl" style="color:var(--p4)">Training</span>
+      </div>
+      <div class="card-dates">
+        <div class="card-date-cell"><span class="cd-label">Design Start</span><span class="cd-val cd-done" id="shah-ms1">15 Feb 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Construction</span><span class="cd-val cd-active" id="shah-ms2">06 Apr 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Fit-Out End</span><span class="cd-val" id="shah-ms3">14 Jun 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Grand Opening</span><span class="cd-val cd-opening" style="color:var(--shah)">01 Jul 2026</span></div>
+      </div>
+    </div>
+
+    <!-- 3. (OBJ) Outlet Bukit Jelutong — construction starts 1 Jun 2026 -->
+    <div class="project-card fade-up">
+      <div class="card-stripe" style="background:var(--bukit)"></div>
+      <div class="card-top">
+        <div class="card-top-row">
+          <span class="card-num">06 · Shah Alam</span>
+          <span class="card-status status-ongoing" id="bukit-status">● ON GOING</span>
+        </div>
+        <div class="card-name" style="color:var(--bukit)">(OBJ) Outlet Bukit Jelutong</div>
+        <div class="card-location" onclick="openMap('bukit')">📍 D'Vida, Bukit Jelutong</div>
+      </div>
+      <div class="card-prog-wrap">
+        <div class="card-prog-row">
+          <span class="card-prog-label" id="bukit-phase-name">OVERALL</span>
+          <span class="card-prog-pct" id="bukit-pct" style="color:var(--bukit)">—%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="bukit-bar" style="background:var(--bukit);width:0%"></div></div>
+      </div>
+      <div class="card-phases">
+        <div class="phase-dot active-phase" id="bukit-c1" style="background:var(--p1)"></div>
+        <div class="phase-dot active-phase" id="bukit-c2" style="background:var(--p5)"></div>
+        <div class="phase-dot active-phase" id="bukit-c3" style="background:var(--p2)"></div>
+        <div class="phase-dot" id="bukit-c4" style="background:var(--p3)"></div>
+        <div class="phase-dot" id="bukit-c5" style="background:var(--p4)"></div>
+      </div>
+      <div class="card-phase-labels">
+        <span class="card-phase-lbl" style="color:var(--p1)">Design</span>
+        <span class="card-phase-lbl" style="color:var(--p5)">Procure</span>
+        <span class="card-phase-lbl" style="color:var(--p2)">Build</span>
+        <span class="card-phase-lbl" style="color:var(--p3)">Fit-Out</span>
+        <span class="card-phase-lbl" style="color:var(--p4)">Training</span>
+      </div>
+      <div class="card-dates">
+        <div class="card-date-cell"><span class="cd-label">Design Start</span><span class="cd-val cd-done" id="bukit-ms1">01 Feb 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Construction</span><span class="cd-val cd-active" id="bukit-ms2">01 Jun 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Fit-Out</span><span class="cd-val" id="bukit-ms3">21 Jun 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Grand Opening</span><span class="cd-val cd-opening" style="color:var(--bukit)">27 Jun 2026</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- UPCOMING PROJECTS -->
+  <div style="display:flex;align-items:center;gap:12px;margin:16px 0 8px;">
+    <span style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);white-space:nowrap;">◌ Upcoming</span>
+    <div style="flex:1;height:1px;background:var(--border);"></div>
+  </div>
+  <div class="cards-grid" id="upcomingCardsGrid">
+    <!-- (OTJ) Outlet Toppen Johor -->
+    <div class="project-card fade-up">
+      <div class="card-stripe" style="background:var(--toppen)"></div>
+      <div class="card-top">
+        <div class="card-top-row">
+          <span class="card-num">05 · Johor Bahru</span>
+          <span class="card-status status-upcoming" id="toppen-status">◌ UPCOMING</span>
+        </div>
+        <div class="card-name" style="color:var(--toppen)">(OTJ) Outlet Toppen Johor</div>
+        <div class="card-location" onclick="openMap('toppen')">📍 Taman Desa Tebrau, JB</div>
+      </div>
+      <div class="card-prog-wrap">
+        <div class="card-prog-row">
+          <span class="card-prog-label" id="toppen-phase-name">OVERALL</span>
+          <span class="card-prog-pct" id="toppen-pct" style="color:var(--toppen)">—%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="toppen-bar" style="background:var(--toppen);width:0%"></div></div>
+      </div>
+      <div class="card-phases">
+        <div class="phase-dot" id="toppen-c1" style="background:var(--p1)"></div>
+        <div class="phase-dot" id="toppen-c2" style="background:var(--p5)"></div>
+        <div class="phase-dot" id="toppen-c3" style="background:var(--p2)"></div>
+        <div class="phase-dot" id="toppen-c4" style="background:var(--p3)"></div>
+        <div class="phase-dot" id="toppen-c5" style="background:var(--p4)"></div>
+      </div>
+      <div class="card-phase-labels">
+        <span class="card-phase-lbl" style="color:var(--p1)">Design</span>
+        <span class="card-phase-lbl" style="color:var(--p5)">Procure</span>
+        <span class="card-phase-lbl" style="color:var(--p2)">Build</span>
+        <span class="card-phase-lbl" style="color:var(--p3)">Fit-Out</span>
+        <span class="card-phase-lbl" style="color:var(--p4)">Training</span>
+      </div>
+      <div class="card-dates">
+        <div class="card-date-cell"><span class="cd-label">Design Start</span><span class="cd-val" id="toppen-ms1">24 Sep 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Construction</span><span class="cd-val" id="toppen-ms2">22 Oct 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Training</span><span class="cd-val" id="toppen-ms3">11 Dec 2026</span></div>
+        <div class="card-date-cell"><span class="cd-label">Grand Opening</span><span class="cd-val cd-opening" style="color:var(--toppen)">15 Dec 2026</span></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════ GANTT PAGE ══════════════════ -->
+<div class="page" id="page-gantt">
+<div class="gantt-page">
+  <div class="gantt-controls">
+    <span style="font-family:'Inter',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;">Filter Projects</span>
+    <button class="filter-btn on picorp" id="fb-picorp" onclick="toggleFilter('picorp')">● (WPC) Warehouse Office</button>
+    <button class="filter-btn on pastries" id="fb-pastries" onclick="toggleFilter('pastries')">● (CSE) Central Kitchen S6</button>
+    <button class="filter-btn on glo" id="fb-glo" onclick="toggleFilter('glo')">● (OGD) Outlet Glo TTDI</button>
+    <button class="filter-btn on lala" id="fb-lala" onclick="toggleFilter('lala')">● (OPT) Outlet Plaza TUAH</button>
+    <button class="filter-btn on shah" id="fb-shah" onclick="toggleFilter('shah')">● (OEB) Outlet PKNS Seksyen 14</button>
+    <button class="filter-btn on bukit" id="fb-bukit" onclick="toggleFilter('bukit')">● (OBJ) Outlet Bukit Jelutong</button>
+    <button class="filter-btn on toppen" id="fb-toppen" onclick="toggleFilter('toppen')">● (OTJ) Outlet Toppen Johor</button>
+    <div style="margin-left:auto;font-family:'Inter',sans-serif;font-size:9px;color:var(--muted);" id="gantt-date-range"></div>
+  </div>
+  <div class="gantt-scroll" id="ganttScroll">
+    <div class="gantt-inner" id="ganttInner" style="position:relative;">
+      <div id="gantt-cursor"></div>
+    </div>
+  </div>
+</div>
+</div>
+<div id="gantt-cursor-label"></div>
+
+<div class="page" id="page-status">
+<div class="status-page">
+  <div class="status-grid" id="statusGrid"></div>
+</div>
+</div>
+
+<!-- ══════════════════ COSTINGS PAGE ══════════════════ -->
+<div class="page" id="page-costings">
+<div class="costings-page">
+  <div class="cost-summary-strip" id="costSummaryStrip"></div>
+  <div class="portfolio-card">
+    <div class="section-title">▸ Portfolio Budget vs Expenditure</div>
+    <div class="port-chart" id="portChart"></div>
+  </div>
+  <div class="cost-grid" id="costGrid"></div>
+</div>
+</div>
+
+
+<!-- ══════════════════ TASKS PAGE ══════════════════ -->
+<div class="page" id="page-tasks">
+<div class="tasks-page">
+
+  <!-- Summary Strip -->
+  <div class="tck-summary" id="tckSummary"></div>
+
+  <!-- Controls -->
+  <div class="tck-controls">
+    <div class="tck-filters">
+      <select class="task-filter-select" id="filterProject" onchange="renderTasks()">
+        <option value="all">All Projects</option>
+      </select>
+      <select class="task-filter-select" id="filterPhase" onchange="renderTasks()">
+        <option value="all">All Phases</option>
+        <option value="Design & Approvals">Design & Approvals</option>
+        <option value="Procurement">Procurement</option>
+        <option value="Construction">Construction</option>
+        <option value="Fit-Out & Install">Fit-Out & Install</option>
+        <option value="Handover">Handover</option>
+      </select>
+      <select class="task-filter-select" id="filterStatus" onchange="renderTasks()">
+        <option value="all">All Statuses</option>
+        <option value="done">✓ Completed</option>
+        <option value="active">● In Progress</option>
+        <option value="pending">◌ Pending</option>
+      </select>
+      <input type="text" class="task-search" id="taskSearch" placeholder="⌕  Search tasks, PIC, company…" oninput="renderTasks()">
+    </div>
+    <div class="tck-actions">
+      <button class="tck-btn tck-btn-success" onclick="markAllVisible(true)">✓ Mark Done</button>
+      <button class="tck-btn tck-btn-muted" onclick="markAllVisible(false)">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="tck-table-wrap">
+    <table class="tck-table" id="tckTable">
+      <thead>
+        <tr>
+          <th class="tck-th-check"></th>
+          <th class="tck-th-num">#</th>
+          <th class="tck-th-task" onclick="sortTasks('task')">Task Name <span class="sort-arrow" id="sa-task">↕</span></th>
+          <th onclick="sortTasks('project')">Project <span class="sort-arrow" id="sa-project">↕</span></th>
+          <th onclick="sortTasks('phase')">Phase <span class="sort-arrow" id="sa-phase">↕</span></th>
+          <th onclick="sortTasks('status')">Status <span class="sort-arrow" id="sa-status">↕</span></th>
+          <th onclick="sortTasks('pic')">Person in Charge <span class="sort-arrow" id="sa-pic">↕</span></th>
+          <th onclick="sortTasks('company')">Company <span class="sort-arrow" id="sa-company">↕</span></th>
+          <th>Documents / Photos</th>
+          <th class="tck-th-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tckBody"></tbody>
+    </table>
+  </div>
+
+</div>
+</div>
+
+<div class="page" id="page-completed">
+<style>
+.cp-hero{
+  background:url('https://mokkyspizza.com/wp-content/uploads/2024/11/Crunchy-Roots--scaled.jpg') center center / cover no-repeat;
+  border-radius:20px;padding:40px 36px;margin-bottom:24px;
+  position:relative;overflow:hidden;
+}
+.cp-hero::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg, rgba(10,10,20,0.82) 0%, rgba(15,20,40,0.75) 50%, rgba(0,50,100,0.65) 100%);
+  border-radius:20px;
+}
+.cp-hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(48,209,88,0.15);border:1px solid rgba(48,209,88,0.35);
+  color:#30d158;font-size:10px;font-weight:700;letter-spacing:0.8px;
+  padding:4px 12px;border-radius:20px;margin-bottom:16px;
+}
+.cp-hero-title{
+  font-size:28px;font-weight:800;color:#fff;letter-spacing:-0.8px;
+  line-height:1.2;margin-bottom:8px;position:relative;
+}
+.cp-hero-sub{
+  font-size:13px;color:rgba(255,255,255,0.55);max-width:520px;line-height:1.6;
+  position:relative;
+}
+.cp-hero-stats{
+  display:flex;gap:32px;margin-top:24px;position:relative;
+}
+.cp-hero-stat{ display:flex;flex-direction:column;gap:3px; }
+.cp-hero-stat-val{ font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px; }
+.cp-hero-stat-lbl{ font-size:10px;color:rgba(255,255,255,0.45);font-weight:600;letter-spacing:0.5px;text-transform:uppercase; }
+.cp-hero-logo{
+  position:absolute;right:36px;top:50%;transform:translateY(-50%);
+  font-size:72px;opacity:0.07;font-weight:900;color:#fff;letter-spacing:-4px;
+  pointer-events:none;user-select:none;
+}
+
+/* Brand summary strip */
+.cp-brand-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;
+}
+.cp-brand-card{
+  background:var(--s1);border:1px solid var(--border);border-radius:14px;
+  padding:16px 18px;
+}
+.cp-brand-card-icon{ font-size:20px;margin-bottom:8px; }
+.cp-brand-card-val{ font-size:18px;font-weight:800;color:var(--text);letter-spacing:-0.4px; }
+.cp-brand-card-lbl{ font-size:10px;color:var(--muted);font-weight:600;margin-top:2px; }
+
+/* Section headers */
+.cp-section-header{
+  display:flex;align-items:center;gap:10px;margin:28px 0 14px;
+}
+.cp-section-dot{ width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0; }
+.cp-section-title{ font-size:13px;font-weight:700;color:var(--text);letter-spacing:-0.2px; }
+.cp-section-line{ flex:1;height:1px;background:var(--border); }
+
+/* Outlet grid */
+.cp-outlets-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;
+  margin-bottom:28px;
+}
+.cp-outlet-card{
+  background:var(--s1);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;
+}
+.cp-outlet-card:hover{ transform:translateY(-3px);box-shadow:var(--shadow-md); }
+.cp-outlet-img{
+  width:100%;height:160px;object-fit:cover;display:block;
+  background:var(--s3);
+}
+.cp-outlet-img-placeholder{
+  width:100%;height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:40px;background:linear-gradient(135deg,var(--s2),var(--s3));
+}
+.cp-outlet-body{ padding:14px 16px; }
+.cp-outlet-num{
+  font-size:9px;font-weight:700;color:var(--accent);letter-spacing:0.8px;
+  text-transform:uppercase;margin-bottom:4px;
+}
+.cp-outlet-name{ font-size:14px;font-weight:700;color:var(--text);letter-spacing:-0.3px;margin-bottom:3px; }
+.cp-outlet-addr{ font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:10px; }
+.cp-outlet-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:10px;border-top:1px solid var(--border);
+}
+.cp-outlet-rating{
+  display:flex;align-items:center;gap:4px;
+  font-size:12px;font-weight:700;color:var(--text);
+}
+.cp-outlet-stars{ color:#ffd60a;font-size:11px; }
+.cp-outlet-reviews{ font-size:10px;color:var(--muted); }
+.cp-outlet-badge{
+  font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;
+  background:rgba(48,209,88,0.12);color:#30d158;border:1px solid rgba(48,209,88,0.25);
+}
+.cp-outlet-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;color:var(--muted2);margin-top:6px;
+}
+
+/* About / story section */
+.cp-story{
+  background:var(--s1);border:1px solid var(--border);border-radius:16px;
+  padding:22px 24px;margin-bottom:24px;
+}
+.cp-story-grid{ display:grid;grid-template-columns:1fr 1fr;gap:24px; }
+.cp-story-block h4{ font-size:12px;font-weight:700;color:var(--text);margin:0 0 8px;letter-spacing:-0.2px; }
+.cp-story-block p{ font-size:12px;color:var(--muted2);line-height:1.7;margin:0; }
+
+/* Timeline */
+.cp-timeline{ display:flex;flex-direction:column;gap:0; }
+.cp-tl-item{ display:flex;gap:14px;padding-bottom:16px;position:relative; }
+.cp-tl-item:not(:last-child)::after{
+  content:'';position:absolute;left:11px;top:24px;bottom:0;
+  width:1px;background:var(--border);
+}
+.cp-tl-dot{
+  width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);
+  background:var(--s1);display:flex;align-items:center;justify-content:center;
+  font-size:9px;flex-shrink:0;z-index:1;
+}
+.cp-tl-dot.done{ background:var(--accent); }
+.cp-tl-content{ flex:1;padding-top:2px; }
+.cp-tl-year{ font-size:10px;font-weight:700;color:var(--accent);margin-bottom:2px; }
+.cp-tl-text{ font-size:12px;color:var(--muted2);line-height:1.5; }
+.cp-tl-bold{ font-weight:700;color:var(--text); }
+
+/* Menu highlights */
+.cp-menu-grid{ display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:24px; }
+.cp-menu-item{
+  background:var(--s1);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+.cp-menu-item:hover{ transform:translateY(-2px);box-shadow:var(--shadow-sm); }
+.cp-menu-img{
+  width:100%;height:130px;object-fit:cover;display:block;
+  background:var(--s3);
+}
+.cp-menu-img-placeholder{
+  width:100%;height:130px;display:flex;align-items:center;justify-content:center;
+  font-size:32px;background:linear-gradient(135deg,var(--s2),var(--s3));
+}
+.cp-menu-body{ padding:10px 12px; }
+.cp-menu-emoji{ font-size:18px;margin-bottom:6px; }
+.cp-menu-name{ font-size:11px;font-weight:700;color:var(--text);margin-bottom:2px; }
+.cp-menu-desc{ font-size:10px;color:var(--muted);line-height:1.4; }
+.cp-menu-price{ font-size:11px;font-weight:700;color:var(--accent);margin-top:5px; }
+
+/* Photo mosaic */
+.cp-mosaic{ display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:8px;margin-bottom:24px; }
+.cp-mosaic-img{
+  border-radius:10px;overflow:hidden;background:var(--s3);
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  height:130px;
+}
+.cp-mosaic-img.tall{ grid-row:span 2;height:268px; }
+.cp-mosaic-img img{ width:100%;height:100%;object-fit:cover;display:block; }
+
+/* Social stats */
+.cp-social-row{ display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px; }
+.cp-social-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--s1);border:1px solid var(--border);border-radius:20px;
+  padding:7px 16px;text-decoration:none;
+  transition:background 0.15s,border-color 0.15s,transform 0.15s;
+  cursor:pointer;
+}
+.cp-social-pill:hover{ background:var(--s3);border-color:var(--accent);transform:translateY(-2px); }
+.cp-social-icon{ font-size:14px; }
+.cp-social-val{ font-size:12px;font-weight:700;color:var(--text); }
+.cp-social-lbl{ font-size:10px;color:var(--muted); }
+</style>
+
+<div style="max-width:1100px;margin:0 auto;padding:0 4px;">
+
+  <!-- HERO + BRAND SUMMARY (merged) -->
+  <div class="cp-hero">
+    <div class="cp-hero-title">Mokky's Pizza &amp; Coffee</div>
+    <div class="cp-hero-sub">Malaysia's fastest-growing artisan New York-style pizza brand — built from a home kitchen during MCO into 7 thriving outlets across the Klang Valley.</div>
+    <div class="cp-hero-stats">
+      <div class="cp-hero-stat"><div class="cp-hero-stat-val">7</div><div class="cp-hero-stat-lbl">Active Outlets</div></div>
+      <div class="cp-hero-stat"><div class="cp-hero-stat-val">4.8★</div><div class="cp-hero-stat-lbl">Avg Google Rating</div></div>
+      <div class="cp-hero-stat"><div class="cp-hero-stat-val">26K+</div><div class="cp-hero-stat-lbl">Instagram Followers</div></div>
+      <div class="cp-hero-stat"><div class="cp-hero-stat-val">2021</div><div class="cp-hero-stat-lbl">Founded</div></div>
+      <div class="cp-hero-stat"><div class="cp-hero-stat-val">376</div><div class="cp-hero-stat-lbl">Team Members</div></div>
+      <div class="cp-hero-stat"><div class="cp-hero-stat-val">923</div><div class="cp-hero-stat-lbl">Investors</div></div>
+    </div>
+    <div class="cp-hero-logo">🍕</div>
+  </div>
+
+
+  <!-- SOCIAL PRESENCE -->
+  <div class="cp-section-header"><div class="cp-section-dot"></div><div class="cp-section-title">SOCIAL MEDIA PRESENCE</div><div class="cp-section-line"></div></div>
+  <div class="cp-social-row">
+    <a href="https://www.instagram.com/mokkyspizza/" target="_blank" class="cp-social-pill"><span class="cp-social-icon">📸</span><div><div class="cp-social-val">26,000+</div><div class="cp-social-lbl">Instagram @mokkyspizza</div></div></a>
+    <a href="https://www.facebook.com/mokkyspizza/" target="_blank" class="cp-social-pill"><span class="cp-social-icon">📘</span><div><div class="cp-social-val">1,694 likes</div><div class="cp-social-lbl">Facebook · Mokky's Pizza</div></div></a>
+    <a href="https://www.tiktok.com/@mokkyspizza" target="_blank" class="cp-social-pill"><span class="cp-social-icon">🎵</span><div><div class="cp-social-val">@mokkyspizza</div><div class="cp-social-lbl">TikTok · Active</div></div></a>
+    <a href="https://mokkyspizza.com/" target="_blank" class="cp-social-pill"><span class="cp-social-icon">🌐</span><div><div class="cp-social-val">mokkyspizza.com</div><div class="cp-social-lbl">Official Website</div></div></a>
+  </div>
+
+  <!-- PHOTO MOSAIC -->
+  <!-- 7 OUTLETS -->
+
+
+  <div class="cp-section-header"><div class="cp-section-dot"></div><div class="cp-section-title">7 COMPLETED OUTLETS — ALL OPERATIONAL</div><div class="cp-section-line"></div></div>
+  <div class="cp-outlets-grid">
+
+    <div class="cp-outlet-card" >
+      <div style="position:relative;height:170px;overflow:hidden;">
+        
+        <img src="https://lh3.googleusercontent.com/places/ANXAkqFbdIqPsgbE39OwmYXcGipSJp5NoMiJ_BszGsaYkk6J87w1zupnGkTKMuVsxEE69zoQc8EtmK_ielJoPgpr0xsu_8MPCvflpFQ=s4800-w800-h600"
+             alt="(OBJ) Outlet Bukit Jelutong, Shah Alam frontage"
+             style="width:100%;height:170px;object-fit:cover;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:170px;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2a3a,#2a3f5a);font-size:36px;">🍕</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,rgba(0,0,0,0.6));pointer-events:none;"></div>
+        <a href="https://maps.google.com/?cid=5746475195195842335" target="_blank"
+           style="position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:700;
+                  color:#fff;text-decoration:none;background:rgba(0,0,0,0.6);
+                  border:1px solid rgba(255,255,255,0.25);padding:3px 8px;border-radius:8px;
+                  backdrop-filter:blur(4px);">
+          📍 View on Maps
+        </a>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-num" style="color:var(--accent);">Outlet 01 · Flagship</div>
+        <div class="cp-outlet-name">(OBJ) Outlet Bukit Jelutong, Shah Alam</div>
+        <div class="cp-outlet-addr">4-G-04, Dvida Shop Office, Jalan Bazar U8/100, 40150 Shah Alam, Selangor</div>
+        <div class="cp-outlet-tag">📅 Opened 2022 &nbsp;·&nbsp; 🏆 Original Location</div>
+        <div class="cp-outlet-tag" style="margin-top:3px;">🕐 Mon–Sun 12pm–12am · Fri 3:30pm</div>
+        <div class="cp-outlet-row">
+          <div class="cp-outlet-rating">
+            <span class="cp-outlet-stars">★★★★★</span>
+            <span>4.8</span>
+            <span class="cp-outlet-reviews">(8,829 reviews)</span>
+          </div>
+          <a href="https://maps.google.com/?cid=5746475195195842335" target="_blank"
+             style="font-size:10px;font-weight:600;color:var(--accent);text-decoration:none;
+                    display:flex;align-items:center;gap:4px;
+                    background:rgba(0,113,227,0.08);border:1px solid rgba(0,113,227,0.2);
+                    padding:4px 9px;border-radius:10px;">
+            📍 Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="cp-outlet-card" >
+      <div style="position:relative;height:170px;overflow:hidden;">
+        
+        <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNFl4JIFCNG_YlW5UHtk0T_TfW2NQPCj0CmYurMA4kNIpIFxsLJ-3w37lYGr_j3meNkojZkURucnGdUQ-X4BAqn8QPNUan3-hh0UNNVMlzzj643zGCVWZGKo1EMhaqcpLrwyVLH4vV0ZUYnXZCJZ0yKlwA=s4800-w800-h600"
+             alt="Bukit Tunku, KL frontage"
+             style="width:100%;height:170px;object-fit:cover;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:170px;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2a3a,#2a3f5a);font-size:36px;">🍕</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,rgba(0,0,0,0.6));pointer-events:none;"></div>
+        <a href="https://maps.google.com/?cid=14439026913888847150" target="_blank"
+           style="position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:700;
+                  color:#fff;text-decoration:none;background:rgba(0,0,0,0.6);
+                  border:1px solid rgba(255,255,255,0.25);padding:3px 8px;border-radius:8px;
+                  backdrop-filter:blur(4px);">
+          📍 View on Maps
+        </a>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-num" style="color:var(--accent);">Outlet 02 · Kuala Lumpur</div>
+        <div class="cp-outlet-name">Bukit Tunku, KL</div>
+        <div class="cp-outlet-addr">The Stories, H1, Jln Langgak Tunku, Taman Tunku, 50480 Kuala Lumpur</div>
+        <div class="cp-outlet-tag">📅 Opened 2023 &nbsp;·&nbsp; 🎯 KL Expansion</div>
+        <div class="cp-outlet-tag" style="margin-top:3px;">🕐 Mon–Sun 12pm–12am · Fri 3:30pm</div>
+        <div class="cp-outlet-row">
+          <div class="cp-outlet-rating">
+            <span class="cp-outlet-stars">★★★★★</span>
+            <span>4.8</span>
+            <span class="cp-outlet-reviews">(6,869 reviews)</span>
+          </div>
+          <a href="https://maps.google.com/?cid=14439026913888847150" target="_blank"
+             style="font-size:10px;font-weight:600;color:var(--accent);text-decoration:none;
+                    display:flex;align-items:center;gap:4px;
+                    background:rgba(0,113,227,0.08);border:1px solid rgba(0,113,227,0.2);
+                    padding:4px 9px;border-radius:10px;">
+            📍 Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="cp-outlet-card" >
+      <div style="position:relative;height:170px;overflow:hidden;">
+        
+        <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNEuKd18MiDF6EEYi_qdmklTqxYYDnxSz8UX5W0HDs3ElGLgEWkRC9HZZzXz3o7qy3rshYwQe9zEhQnB85tKpKCtsCnFODaSpxsfgiUlYFEzU-EN7mgnzNDCN-Wf8Qvb-rWoh3fxO9CC97x_LhI=s4800-w800-h600"
+             alt="Subang Parade, Subang Jaya frontage"
+             style="width:100%;height:170px;object-fit:cover;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:170px;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2a3a,#2a3f5a);font-size:36px;">🍕</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,rgba(0,0,0,0.6));pointer-events:none;"></div>
+        <a href="https://maps.google.com/?cid=12073904431061710703" target="_blank"
+           style="position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:700;
+                  color:#fff;text-decoration:none;background:rgba(0,0,0,0.6);
+                  border:1px solid rgba(255,255,255,0.25);padding:3px 8px;border-radius:8px;
+                  backdrop-filter:blur(4px);">
+          📍 View on Maps
+        </a>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-num" style="color:var(--accent);">Outlet 03 · Mall</div>
+        <div class="cp-outlet-name">Subang Parade, Subang Jaya</div>
+        <div class="cp-outlet-addr">Lot G-30, Ground Floor, Subang Parade, Jalan Kemajuan Subang, SS16, 47500 Subang Jaya</div>
+        <div class="cp-outlet-tag">📅 Opened 2024 &nbsp;·&nbsp; 🏬 Shopping Mall</div>
+        <div class="cp-outlet-tag" style="margin-top:3px;">🕐 Mon–Sun 12pm–12am · Fri 3:30pm</div>
+        <div class="cp-outlet-row">
+          <div class="cp-outlet-rating">
+            <span class="cp-outlet-stars">★★★★★</span>
+            <span>4.8</span>
+            <span class="cp-outlet-reviews">(6,208 reviews)</span>
+          </div>
+          <a href="https://maps.google.com/?cid=12073904431061710703" target="_blank"
+             style="font-size:10px;font-weight:600;color:var(--accent);text-decoration:none;
+                    display:flex;align-items:center;gap:4px;
+                    background:rgba(0,113,227,0.08);border:1px solid rgba(0,113,227,0.2);
+                    padding:4px 9px;border-radius:10px;">
+            📍 Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="cp-outlet-card" >
+      <div style="position:relative;height:170px;overflow:hidden;">
+        
+        <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNGHAThYRmSmI66QAUZbwudi8cMsZIlmouQonq0dqWalXHdfiWUWJENcSORoTp7-ErYH_bRh9AHqKpluGlMmlQ_rvU4fL2X4C1ip6H-vGxQTfkuFQG8oFeBotQzZxdLOnjGbPc77LQ_lto8pROUn2VeNBQ=s4800-w800-h600"
+             alt="Setapak, KL frontage"
+             style="width:100%;height:170px;object-fit:cover;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:170px;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2a3a,#2a3f5a);font-size:36px;">🍕</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,rgba(0,0,0,0.6));pointer-events:none;"></div>
+        <a href="https://maps.google.com/?cid=17901989670991179464" target="_blank"
+           style="position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:700;
+                  color:#fff;text-decoration:none;background:rgba(0,0,0,0.6);
+                  border:1px solid rgba(255,255,255,0.25);padding:3px 8px;border-radius:8px;
+                  backdrop-filter:blur(4px);">
+          📍 View on Maps
+        </a>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-num" style="color:var(--accent);">Outlet 04 · Kuala Lumpur</div>
+        <div class="cp-outlet-name">Setapak, KL</div>
+        <div class="cp-outlet-addr">Shop 6, Pusat Perniagaan Palet, 2, Jalan 3/23A, Setapak, 53300 Kuala Lumpur</div>
+        <div class="cp-outlet-tag">📅 Opened 2024 &nbsp;·&nbsp; 🏙️ North KL</div>
+        <div class="cp-outlet-tag" style="margin-top:3px;">🕐 Mon–Sun 12pm–12am · Fri 3:30pm</div>
+        <div class="cp-outlet-row">
+          <div class="cp-outlet-rating">
+            <span class="cp-outlet-stars">★★★★★</span>
+            <span>4.8</span>
+            <span class="cp-outlet-reviews">(6,942 reviews)</span>
+          </div>
+          <a href="https://maps.google.com/?cid=17901989670991179464" target="_blank"
+             style="font-size:10px;font-weight:600;color:var(--accent);text-decoration:none;
+                    display:flex;align-items:center;gap:4px;
+                    background:rgba(0,113,227,0.08);border:1px solid rgba(0,113,227,0.2);
+                    padding:4px 9px;border-radius:10px;">
+            📍 Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="cp-outlet-card" >
+      <div style="position:relative;height:170px;overflow:hidden;">
+        
+        <img src="https://lh3.googleusercontent.com/places/ANXAkqH1dWva2q2oYGg5zgYkxUJH1in4w_OmDJz5VDyM1m1zSqj_0k8WKtkc0kMMTsnxaG3D758jcnki83U6iA7P-DqIku-hN69TkD4=s4800-w569-h600"
+             alt="IOI City Mall, Putrajaya frontage"
+             style="width:100%;height:170px;object-fit:cover;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:170px;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2a3a,#2a3f5a);font-size:36px;">🍕</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,rgba(0,0,0,0.6));pointer-events:none;"></div>
+        <a href="https://maps.google.com/?cid=9152210815987106370" target="_blank"
+           style="position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:700;
+                  color:#fff;text-decoration:none;background:rgba(0,0,0,0.6);
+                  border:1px solid rgba(255,255,255,0.25);padding:3px 8px;border-radius:8px;
+                  backdrop-filter:blur(4px);">
+          📍 View on Maps
+        </a>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-num" style="color:var(--accent);">Outlet 05 · Putrajaya</div>
+        <div class="cp-outlet-name">IOI City Mall, Putrajaya</div>
+        <div class="cp-outlet-addr">GE-210, Ground Floor, IOI City Mall, Lebuh IRC, 62502 Putrajaya</div>
+        <div class="cp-outlet-tag">📅 Opened 2025 &nbsp;·&nbsp; 🤝 Mokkys × Flaaah Collab</div>
+        <div class="cp-outlet-tag" style="margin-top:3px;">🕐 Mon–Thu 10am–10pm · Fri–Sun 10am–11pm</div>
+        <div class="cp-outlet-row">
+          <div class="cp-outlet-rating">
+            <span class="cp-outlet-stars">★★★★★</span>
+            <span>4.9</span>
+            <span class="cp-outlet-reviews">(4,110 reviews)</span>
+          </div>
+          <a href="https://maps.google.com/?cid=9152210815987106370" target="_blank"
+             style="font-size:10px;font-weight:600;color:var(--accent);text-decoration:none;
+                    display:flex;align-items:center;gap:4px;
+                    background:rgba(0,113,227,0.08);border:1px solid rgba(0,113,227,0.2);
+                    padding:4px 9px;border-radius:10px;">
+            📍 Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="cp-outlet-card" >
+      <div style="position:relative;height:170px;overflow:hidden;">
+        
+        <img src="https://lh3.googleusercontent.com/places/ANXAkqEybfN9ZL5jMNfB0slO5es8iVXCZM_x33hvy7Y2OTMvkyaP35BI0jHGZgO5mgK6Iot_aI96J3ne82taRt9LupNdiZqJu780abc=s4800-w800-h600"
+             alt="Eco Majestic Lab, Semenyih frontage"
+             style="width:100%;height:170px;object-fit:cover;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:170px;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2a3a,#2a3f5a);font-size:36px;">🍕</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,rgba(0,0,0,0.6));pointer-events:none;"></div>
+        <a href="https://maps.google.com/?cid=13644659633326846742" target="_blank"
+           style="position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:700;
+                  color:#fff;text-decoration:none;background:rgba(0,0,0,0.6);
+                  border:1px solid rgba(255,255,255,0.25);padding:3px 8px;border-radius:8px;
+                  backdrop-filter:blur(4px);">
+          📍 View on Maps
+        </a>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-num" style="color:var(--accent);">Outlet 06 · Semenyih</div>
+        <div class="cp-outlet-name">Eco Majestic Lab, Semenyih</div>
+        <div class="cp-outlet-addr">Majestic Labs, Jalan Eco Majestic 10/2, 43500 Beranang, Selangor</div>
+        <div class="cp-outlet-tag">📅 Opened 2025 &nbsp;·&nbsp; 🧪 Lab Concept</div>
+        <div class="cp-outlet-tag" style="margin-top:3px;">🕐 Mon–Sun 10am–10pm</div>
+        <div class="cp-outlet-row">
+          <div class="cp-outlet-rating">
+            <span class="cp-outlet-stars">★★★★★</span>
+            <span>4.9</span>
+            <span class="cp-outlet-reviews">(439 reviews)</span>
+          </div>
+          <a href="https://maps.google.com/?cid=13644659633326846742" target="_blank"
+             style="font-size:10px;font-weight:600;color:var(--accent);text-decoration:none;
+                    display:flex;align-items:center;gap:4px;
+                    background:rgba(0,113,227,0.08);border:1px solid rgba(0,113,227,0.2);
+                    padding:4px 9px;border-radius:10px;">
+            📍 Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="cp-outlet-card" style="border-color:rgba(48,209,88,0.35);">
+      <div style="position:relative;height:170px;overflow:hidden;">
+        <div style="position:absolute;top:8px;right:8px;z-index:3;font-size:9px;font-weight:700;color:#30d158;background:rgba(0,0,0,0.75);padding:3px 9px;border-radius:10px;border:1px solid rgba(48,209,88,0.4);">LATEST</div>
+        <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNFqUhyxhmKEaOSrIThkoHxy1Ivxzy0zdOmUtSmCtQnvnBEjTEILkRlQC6ijlse6h5oLCJuTXiFWfZRYIDUGdQBoWW5i6YGqLa3r1WC1rcqc3gijW6OaU5UiQW-zblUAtqE9WL-d_y-hCfLcbsrR0r2huA=s4800-w800-h600"
+             alt="KLGCC Mall, Bukit Kiara, KL frontage"
+             style="width:100%;height:170px;object-fit:cover;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:170px;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2a3a,#2a3f5a);font-size:36px;">🍕</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,rgba(0,0,0,0.6));pointer-events:none;"></div>
+        <a href="https://maps.google.com/?cid=5998113039339006727" target="_blank"
+           style="position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:700;
+                  color:#fff;text-decoration:none;background:rgba(0,0,0,0.6);
+                  border:1px solid rgba(255,255,255,0.25);padding:3px 8px;border-radius:8px;
+                  backdrop-filter:blur(4px);">
+          📍 View on Maps
+        </a>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-num" style="color:#30d158;">Outlet 07 · KLGCC Mall</div>
+        <div class="cp-outlet-name">KLGCC Mall, Bukit Kiara, KL</div>
+        <div class="cp-outlet-addr">LOT 3F-05, Third Floor, KLGCC Mall, 1 Jalan Bukit Kiara 1, 60000 Kuala Lumpur</div>
+        <div class="cp-outlet-tag">📅 Opened 2025 &nbsp;·&nbsp; 💼 First Investor Subsidiary</div>
+        <div class="cp-outlet-tag" style="margin-top:3px;">🕐 Mon–Sun 10am–10pm</div>
+        <div class="cp-outlet-row">
+          <div class="cp-outlet-rating">
+            <span class="cp-outlet-stars">★★★★★</span>
+            <span>4.8</span>
+            <span class="cp-outlet-reviews">(1,246 reviews)</span>
+          </div>
+          <a href="https://maps.google.com/?cid=5998113039339006727" target="_blank"
+             style="font-size:10px;font-weight:600;color:var(--accent);text-decoration:none;
+                    display:flex;align-items:center;gap:4px;
+                    background:rgba(0,113,227,0.08);border:1px solid rgba(0,113,227,0.2);
+                    padding:4px 9px;border-radius:10px;">
+            📍 Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMING SOON OUTLETS -->
+  <div class="cp-section-header"><div class="cp-section-dot" style="background:#ff9f0a;"></div><div class="cp-section-title" style="color:#ff9f0a;">FUTURE OUTLETS — COMING SOON</div><div class="cp-section-line"></div></div>
+  <div class="cp-outlets-grid">
+    <div class="cp-outlet-card" style="border-color:rgba(255,159,10,0.4);overflow:hidden;">
+      <div style="position:relative;height:170px;overflow:hidden;background:#1a1a1a;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/LaLaport_BBCC_from_Jalan_Hang_Tuah_%28220121%29_02.jpg/1200px-LaLaport_BBCC_from_Jalan_Hang_Tuah_%28220121%29_02.jpg" alt="(OPT) Outlet Plaza TUAH"
+             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#222;">
+          <div style="font-size:28px;">🏬</div>
+          <div style="font-size:9px;color:#888;text-align:center;padding:0 8px;">(OPT) Outlet Plaza TUAH</div>
+        </div>
+        <div style="position:absolute;top:8px;right:8px;font-size:9px;font-weight:700;color:#ff9f0a;background:rgba(0,0,0,0.75);padding:3px 9px;border-radius:10px;border:1px solid rgba(255,159,10,0.5);z-index:2;">COMING SOON</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,0.88));z-index:2;">
+          <div style="font-size:9px;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:0.5px;margin-bottom:2px;">OUTLET 08 &nbsp;·&nbsp; Lalaport BBCC · Bukit Bintang, KL</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.9);">(OPT) Outlet Plaza TUAH</div>
+        </div>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-addr" style="margin-bottom:6px;">2, Jln Hang Tuah, Bukit Bintang, 55100 Kuala Lumpur</div>
+        <div class="cp-outlet-tag">🏬 Lalaport BBCC &nbsp;·&nbsp; Bukit Bintang, KL</div>
+        <div class="cp-outlet-row" style="margin-top:8px;">
+          <div style="font-size:10px;font-style:italic;color:var(--muted);">Opening Soon</div>
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJI0m3LNI3zDEReIACpyVRHE8" target="_blank" rel="noopener"
+             style="font-size:9px;font-weight:700;color:#ff9f0a;background:rgba(255,159,10,0.1);border:1px solid rgba(255,159,10,0.3);padding:3px 9px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+    <div class="cp-outlet-card" style="border-color:rgba(255,159,10,0.4);overflow:hidden;">
+      <div style="position:relative;height:170px;overflow:hidden;background:#1a1a1a;">
+        <img src="https://glodamansara.com.my/wp-content/uploads/2023/04/glo-Retail-Eyelevel-View-004-new-Do-not-use-scaled-1-2048x1024.jpg" alt="(OGD) Outlet Glo TTDI, KL"
+             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#222;">
+          <div style="font-size:28px;">🏬</div>
+          <div style="font-size:9px;color:#888;text-align:center;padding:0 8px;">(OGD) Outlet Glo TTDI, KL</div>
+        </div>
+        <div style="position:absolute;top:8px;right:8px;font-size:9px;font-weight:700;color:#ff9f0a;background:rgba(0,0,0,0.75);padding:3px 9px;border-radius:10px;border:1px solid rgba(255,159,10,0.5);z-index:2;">COMING SOON</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,0.88));z-index:2;">
+          <div style="font-size:9px;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:0.5px;margin-bottom:2px;">OUTLET 09 &nbsp;·&nbsp; Glo Damansara · TTDI, KL</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.9);">(OGD) Outlet Glo TTDI, KL</div>
+        </div>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-addr" style="margin-bottom:6px;">699, Jln Damansara, Taman Tun Dr Ismail, 60000 Kuala Lumpur</div>
+        <div class="cp-outlet-tag">🏬 Glo Damansara &nbsp;·&nbsp; TTDI, KL</div>
+        <div class="cp-outlet-row" style="margin-top:8px;">
+          <div style="font-size:10px;font-style:italic;color:var(--muted);">Opening Soon</div>
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJj_dWfzhJzDERI9HaoLGBJq8" target="_blank" rel="noopener"
+             style="font-size:9px;font-weight:700;color:#ff9f0a;background:rgba(255,159,10,0.1);border:1px solid rgba(255,159,10,0.3);padding:3px 9px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+    <div class="cp-outlet-card" style="border-color:rgba(255,159,10,0.4);overflow:hidden;">
+      <div style="position:relative;height:170px;overflow:hidden;background:#1a1a1a;">
+        <img src="https://cdn.prod.website-files.com/63a04a5ecee774da6debc0ba/692922e8b6ca9e7167832f1b_003_GALERIA%20SA%20SENTRAL.jpeg" alt="PKNS Galleria, Shah Alam"
+             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#222;">
+          <div style="font-size:28px;">🏬</div>
+          <div style="font-size:9px;color:#888;text-align:center;padding:0 8px;">PKNS Galleria, Shah Alam</div>
+        </div>
+        <div style="position:absolute;top:8px;right:8px;font-size:9px;font-weight:700;color:#ff9f0a;background:rgba(0,0,0,0.75);padding:3px 9px;border-radius:10px;border:1px solid rgba(255,159,10,0.5);z-index:2;">COMING SOON</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,0.88));z-index:2;">
+          <div style="font-size:9px;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:0.5px;margin-bottom:2px;">OUTLET 11 &nbsp;·&nbsp; PKNS Complex · Shah Alam</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.9);">PKNS Galleria, Shah Alam</div>
+        </div>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-addr" style="margin-bottom:6px;">Persiaran Tasik, Seksyen 14, 40000 Shah Alam, Selangor</div>
+        <div class="cp-outlet-tag">🏬 Kompleks PKNS &nbsp;·&nbsp; Shah Alam, Selangor</div>
+        <div class="cp-outlet-row" style="margin-top:8px;">
+          <div style="font-size:10px;font-style:italic;color:var(--muted);">Opening Soon</div>
+          <a href="https://www.google.com/maps/place/Galeria+SA+Sentral/@3.0738768,101.5220785,799m/data=!3m2!1e3!4b1!4m6!3m5!1s0x31cc530000259667:0x636038edcf683b4e!8m2!3d3.0738714!4d101.5246534!16s%2Fg%2F11w7pfrl3z?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"
+             style="font-size:9px;font-weight:700;color:#ff9f0a;background:rgba(255,159,10,0.1);border:1px solid rgba(255,159,10,0.3);padding:3px 9px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+    <div class="cp-outlet-card" style="border-color:rgba(255,159,10,0.4);overflow:hidden;">
+      <div style="position:relative;height:170px;overflow:hidden;background:#1a1a1a;">
+        <img src="https://mustsharenews.com/wp-content/uploads/2019/05/Toppen-Official-Opening-3.jpg" alt="Toppen Shopping Centre, JB"
+             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#222;">
+          <div style="font-size:28px;">🏬</div>
+          <div style="font-size:9px;color:#888;text-align:center;padding:0 8px;">Toppen Shopping Centre, JB</div>
+        </div>
+        <div style="position:absolute;top:8px;right:8px;font-size:9px;font-weight:700;color:#ff9f0a;background:rgba(0,0,0,0.75);padding:3px 9px;border-radius:10px;border:1px solid rgba(255,159,10,0.5);z-index:2;">COMING SOON</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,0.88));z-index:2;">
+          <div style="font-size:9px;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:0.5px;margin-bottom:2px;">OUTLET 13 &nbsp;·&nbsp; Toppen Shopping Centre · Johor Bahru</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.9);">Toppen Shopping Centre, JB</div>
+        </div>
+      </div>
+      <div class="cp-outlet-body">
+        <div class="cp-outlet-addr" style="margin-bottom:6px;">No. 33A, Jalan Desa Harmonium, Taman Desa Tebrau, 81100 Johor Bahru</div>
+        <div class="cp-outlet-tag">🏬 Toppen Shopping Centre &nbsp;·&nbsp; Johor Bahru</div>
+        <div class="cp-outlet-row" style="margin-top:8px;">
+          <div style="font-size:10px;font-style:italic;color:#ff9f0a;font-weight:700;">Grand Opening Dec 2026</div>
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJ5eu_6p9u2jERBYoI5dwLfzY" target="_blank" rel="noopener"
+             style="font-size:9px;font-weight:700;color:#ff9f0a;background:rgba(255,159,10,0.1);border:1px solid rgba(255,159,10,0.3);padding:3px 9px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- BRAND STORY + TIMELINE -->
+  <div class="cp-section-header"><div class="cp-section-dot"></div><div class="cp-section-title">BRAND STORY</div><div class="cp-section-line"></div></div>
+  <div class="cp-story">
+    <div class="cp-story-grid">
+      <div class="cp-story-block">
+        <h4>The Origin</h4>
+        <p>Mokky's Pizza was born from a pandemic passion project. Muhammad Shahmi Shaharudin — an engineering graduate who studied in the USA — taught himself to make New York-style pizza from YouTube tutorials during the MCO lockdown. Inspired by the oversized, generously-topped slices he loved in New York, he began selling from home, then secured a government loan to open a small stall at Central Walk, iCity Shah Alam in 2021.</p>
+        <br>
+        <h4>The Team</h4>
+        <p>The brand is built by four founders: <strong>Shahmi (Mokky)</strong> — pizza creator & product; <strong>Umar Abdul Aziz</strong> — CEO, business & management; <strong>Ahmad Zharif Maslan</strong> — head of construction & fit-out; and <strong>Muhammad Azfar Abdul Aziz</strong> — head of front service & co-founder. Together with over 300 staff members, they drive consistent quality across all outlets.</p>
+      </div>
+      <div class="cp-story-block">
+        <h4>The Growth Timeline</h4>
+        <div class="cp-timeline">
+          <div class="cp-tl-item">
+            <div class="cp-tl-dot done">✓</div>
+            <div class="cp-tl-content">
+              <div class="cp-tl-year">2020 — MCO Era</div>
+              <div class="cp-tl-text"><span class="cp-tl-bold">Home kitchen beginnings.</span> Shahmi starts making NY-style pizza at home and sells to neighbours.</div>
+            </div>
+          </div>
+          <div class="cp-tl-item">
+            <div class="cp-tl-dot done">✓</div>
+            <div class="cp-tl-content">
+              <div class="cp-tl-year">2021 — First Outlet</div>
+              <div class="cp-tl-text"><span class="cp-tl-bold">iCity Shah Alam</span> opens with RM40,000 initial investment. Location challenges lead to a pivot.</div>
+            </div>
+          </div>
+          <div class="cp-tl-item">
+            <div class="cp-tl-dot done">✓</div>
+            <div class="cp-tl-content">
+              <div class="cp-tl-year">2022 — Breakout</div>
+              <div class="cp-tl-text"><span class="cp-tl-bold">(OBJ) Outlet Bukit Jelutong flagship</span> opens. Sells 90 pizzas/day on weekdays, 150+ on weekends. Queue forms nightly.</div>
+            </div>
+          </div>
+          <div class="cp-tl-item">
+            <div class="cp-tl-dot done">✓</div>
+            <div class="cp-tl-content">
+              <div class="cp-tl-year">2023–2024 — Rapid Expansion</div>
+              <div class="cp-tl-text"><span class="cp-tl-bold">Bukit Tunku, Subang Parade & Setapak</span> open. Media coverage from Vulcan Post, Harper's Bazaar, Sinar Daily. PMC streetwear collab launches.</div>
+            </div>
+          </div>
+          <div class="cp-tl-item">
+            <div class="cp-tl-dot done">✓</div>
+            <div class="cp-tl-content">
+              <div class="cp-tl-year">2025 — 7 Outlets & Investor Model</div>
+              <div class="cp-tl-text"><span class="cp-tl-bold">IOI Putrajaya, Eco Majestic & KLGCC Mall</span> open. KLGCC is the first investor-backed subsidiary outlet via pitchIN equity crowdfunding from RM500/share.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU HIGHLIGHTS -->
+  <!-- INVESTMENT & VISION -->
+  <div class="cp-section-header"><div class="cp-section-dot"></div><div class="cp-section-title">GROWTH VISION</div><div class="cp-section-line"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:32px;">
+    <div class="cp-brand-card" style="border-color:rgba(0,113,227,0.3);">
+      <div class="cp-brand-card-icon">📈</div>
+      <div class="cp-brand-card-val">40 Outlets</div>
+      <div class="cp-brand-card-lbl">Malaysia target in (3–4 Years Time)</div>
+    </div>
+    <div class="cp-brand-card" style="border-color:rgba(255,214,10,0.3);">
+      <div class="cp-brand-card-icon">💰</div>
+      <div class="cp-brand-card-val">RM400 Million</div>
+      <div class="cp-brand-card-lbl">Company target valuation</div>
+    </div>
+    <div class="cp-brand-card" style="border-color:rgba(48,209,88,0.3);">
+      <div class="cp-brand-card-icon">🚀</div>
+      <div class="cp-brand-card-val">IPO Plan</div>
+      <div class="cp-brand-card-lbl">Public listing in 2030</div>
+    </div>
+  </div>
+
+</div>
+
+
+<script>
+// ══════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════
+// Live Malaysia date (UTC+8)
+function getMalaysiaToday(){
+  const now = new Date();
+  const myt = new Date(now.toLocaleString('en-US', {timeZone:'Asia/Kuala_Lumpur'}));
+  myt.setHours(0,0,0,0);
+  return myt;
+}
+const TODAY = getMalaysiaToday();
+
+const PROJECTS = [
+  { id:'picorp', name:'(WPC) Warehouse Office',     full:'(WPC) Warehouse Office — Shah Alam',
+    color:'var(--picorp)', hex:'#e040fb',
+    mapQuery: 'Mercu+WPC+Jalan+Astaka+U8/84+Bukit+Jelutong+Shah+Alam',
+    design_start:  new Date(2025,11,30),
+    constr_start:  new Date(2026,0,27),
+    procure_start: new Date(2026,0,17),
+    fitout_start:  new Date(2026,2,4),
+    soft_launch:   new Date(2026,2,18),
+    grand_opening: new Date(2026,2,23) },
+  { id:'pastries', name:'(CSE) Central Kitchen S6',  full:'(CSE) Central Kitchen S6 — Seksyen 6',
+    color:'var(--pastries)', hex:'#ff9a3c',
+    mapQuery: '7-Eleven+Seksyen+6+Shah+Alam+Selangor',
+    design_start:  new Date(2025,11,30),
+    constr_start:  new Date(2026,0,27),
+    procure_start: new Date(2026,0,17),
+    fitout_start:  new Date(2026,3,12),
+    soft_launch:   new Date(2026,3,26),
+    grand_opening: new Date(2026,4,1) },
+  { id:'glo',  name:'(OGD) Outlet Glo TTDI',    full:'Glo Mall — TTDI Kuala Lumpur',
+    color:'var(--glo)', hex:'#ff6535',
+    mapQuery: 'Glo+Damansara+Shopping+Mall+699+Jalan+Damansara+Kuala+Lumpur',
+    design_start:  new Date(2026,0,1),
+    constr_start:  new Date(2026,2,1),
+    procure_start: new Date(2026,1,22),
+    fitout_start:  new Date(2026,3,28),
+    soft_launch:   new Date(2026,4,11),
+    grand_opening: new Date(2026,4,15) },
+  { id:'lala', name:'(OPT) Outlet Plaza TUAH',  full:'(OPT) Outlet Plaza TUAH — Kuala Lumpur',
+    color:'var(--lala)', hex:'#b57eff',
+    mapQuery: 'Lalaport+BBCC+Kuala+Lumpur+City+Centre',
+    design_start:  new Date(2026,1,1),
+    constr_start:  new Date(2026,3,23),
+    procure_start: new Date(2026,3,12),
+    fitout_start:  new Date(2026,4,29),
+    soft_launch:   new Date(2026,5,11),
+    grand_opening: new Date(2026,5,16) },
+  { id:'shah', name:'(OEB) Outlet PKNS Seksyen 14',      full:'(OEB) Outlet PKNS Seksyen 14 — Shah Alam',
+    color:'var(--shah)', hex:'#3bc8f5',
+    mapQuery: 'Galleria+PKNS+Seksyen+14+Shah+Alam+Selangor',
+    design_start:  new Date(2026,1,15),
+    constr_start:  new Date(2026,3,6),
+    procure_start: new Date(2026,3,1),
+    fitout_start:  new Date(2026,4,25),
+    soft_launch:   new Date(2026,5,14),
+    grand_opening: new Date(2026,6,1) },
+  { id:'bukit', name:'(OBJ) Outlet Bukit Jelutong',  full:'(OBJ) Outlet Bukit Jelutong — Shah Alam',
+    color:'var(--bukit)', hex:'#c8f530',
+    mapQuery: 'DVida+Bukit+Jelutong+Shah+Alam+Selangor',
+    design_start:  new Date(2026,1,1),
+    constr_start:  new Date(2026,5,1),
+    procure_start: new Date(2026,4,18),
+    fitout_start:  new Date(2026,5,21),
+    soft_launch:   new Date(2026,5,26),
+    grand_opening: new Date(2026,5,27) },
+  { id:'toppen', name:'(OTJ) Outlet Toppen Johor',      full:'Toppen Mall — Johor Bahru',
+    color:'var(--toppen)', hex:'#ff3d7f',
+    mapQuery: 'Toppen+Shopping+Centre+Jalan+Harmonium+Taman+Desa+Tebrau+Johor+Bahru',
+    design_start:  new Date(2026,8,24),
+    constr_start:  new Date(2026,9,22),
+    procure_start: new Date(2026,9,12),
+    fitout_start:  new Date(2026,10,27),
+    soft_launch:   new Date(2026,11,11),
+    grand_opening: new Date(2026,11,15) }
+];
+
+// Auto-derive fitout_start = soft_launch - 7 days, for every project
+PROJECTS.forEach(p => {
+  if(p.id === 'bukit' || p.id === 'shah') return; // exact dates set above
+  p.fitout_start = new Date(p.soft_launch.getTime() - 14 * 86400000);
+});
+
+const PHASE_META = [
+  { name:'Design & Approvals',    color:'var(--p1)', hex:'#2ecc8c', key:'design'  },
+  { name:'Procurement',           color:'var(--p5)', hex:'#d4a0ff', key:'procure' },
+  { name:'Construction',          color:'var(--p2)', hex:'#f5a623', key:'constr'  },
+  { name:'Fit-Out & Install',     color:'var(--p3)', hex:'#4da6ff', key:'fitout'  },
+  { name:'Training',                color:'var(--p4)', hex:'#ff6eb4', key:'launch'  },
+];
+
+const TASKS_BY_PHASE = [
+  // Phase 0 — Design & Approvals (19 tasks)
+  ['Inception & Brief','Mood Board & Concept Direction','Space Planning & Layout Options',
+   'Schematic Design Package','Design Development — Architecture','Interior Design Development',
+   'FF&E Schedule & Specifications','Construction Drawing Package','Structural Engineering Design',
+   'MEP Engineering — Electrical','MEP Engineering — Mechanical/HVAC','Plumbing & Drainage Design',
+   'Commercial Kitchen Design','AV / Lighting Design','Planning Permission Submission',
+   'Building Regulations Submission','Health & Safety — CDM Coordination',
+   'Fire Safety Strategy Sign-off','Licensing Application'],
+  // Phase 1 — Procurement (4 tasks)
+  ['Contractor Pre-Qualification','Tender Documents Issue','Tender Period & Evaluation','Contract Award'],
+  // Phase 2 — Construction (24 tasks)
+  ['Site Setup & Hoarding','Demolition & Strip Out','Temporary Services Installation',
+   'HVAC Ductwork Installation','Electrical First Fix','Plumbing First Fix',
+   'Masonry — Kitchen / Bar Divider Wall','Masonry — Shoplot Facade Wall',
+   'Gas Supply & Pipework','Fire Suppression System','Waterproofing Works',
+   'Concrete Floors & Screeds','External Works & Access','HVAC Commissioning',
+   'Suspended Ceilings','Plastering & Skim Coat','Electrical Second Fix','Plumbing Second Fix',
+   'Floor Tiling — BOH & Kitchen','Floor Tiling — FOH (All Areas)','Wall Tiling — Kitchen & WC',
+   'Painting — First Coat','Painting — Final Coat & Touch Up','Joinery & Bespoke Millwork'],
+  // Phase 3 — Fit-Out & Install (15 tasks)
+  ['Kitchen Equipment Delivery','Commercial Kitchen Install','Kitchen Gas & Electrical Connections',
+   'Bar Counter & Back Bar Install','Bespoke Furniture Delivery & Install',
+   'Loose Furniture — Tables & Chairs','Feature Lighting Install','AV System & Music Install',
+   'Artwork & Decorative Elements','External Signage & Fascia','POS System & Cabling',
+   'CCTV & Security System','WiFi & Network Infrastructure','Deep Clean — Full Restaurant',
+   'Statutory Inspections & Sign-offs'],
+  // Phase 4 — Training (6 tasks)
+  ['Staff Training — Kitchen','Staff Training — FOH & Service','Handover — Friends & Family',
+   'Handover — Invited Guests','Press & Media Preview','Grand Opening']
+];
+
+const TASK_OFFSETS = [
+  // Phase 0 — Design (19 tasks, relative to design_start)
+  [[0,4],[2,7],[5,10],[8,14],[12,20],[14,22],[16,24],[20,27],[10,16],[12,18],[14,20],[16,22],[18,24],[20,26],[8,10],[10,12],[12,14],[14,16],[16,20]],
+  // Phase 1 — Procurement (4 tasks, relative to procure_start, spans 10 days)
+  [[0,3],[2,5],[3,8],[7,10]],
+  // Phase 2 — Construction (24 tasks, relative to constr_start)
+  [[0,3],[1,6],[4,8],[6,14],[6,18],[6,18],[8,14],[10,16],[8,12],[12,18],[6,10],[8,12],[10,16],[18,22],[20,26],[22,28],[24,30],[24,30],[26,30],[28,34],[26,30],[28,32],[30,35],[28,35]],
+  // Phase 3 — Fit-Out (15 tasks, relative to fitout_start)
+  [[0,2],[2,6],[5,8],[2,6],[4,8],[6,10],[6,10],[8,12],[8,12],[6,10],[8,12],[8,12],[8,12],[10,13],[12,14]],
+  // Phase 4 — Training (6 tasks, relative to soft_launch)
+  [[0,4],[0,4],[4,6],[5,7],[6,7],[7,8]]
+];
+
+const START_DATE = new Date(2025,11,28);
+const END_DATE   = new Date(2026,11,31);
+
+function dayOf(d){ return Math.floor((d - START_DATE)/86400000); }
+const TOTAL_DAYS = dayOf(END_DATE)+1;
+const TODAY_DAY  = dayOf(TODAY);
+
+function fmtDate(d){
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+function daysUntil(d){
+  return Math.ceil((d - TODAY)/86400000);
+}
+
+// ── Compute months ──
+const MONTHS = [];
+let md = new Date(START_DATE);
+while(md <= END_DATE){
+  const y=md.getFullYear(),m=md.getMonth();
+  const ms = dayOf(new Date(y,m,1));
+  const me = dayOf(new Date(y,m+1,0));
+  const cs = Math.max(0,ms), ce = Math.min(TOTAL_DAYS-1,me);
+  if(!MONTHS.length || MONTHS[MONTHS.length-1].m !== m){
+    MONTHS.push({y,m,name:new Date(y,m,1).toLocaleString('en',{month:'short'}).toUpperCase(),
+      startDay:cs, days:ce-cs+1});
+  }
+  md.setMonth(md.getMonth()+1);
+}
+
+// ══════════════════════════════════════════════════
+// CLOCK
+// ══════════════════════════════════════════════════
+// ══════════════════════════════════════════════════
+function toggleMode(){
+  const isDark = document.documentElement.classList.toggle('dark');
+  document.getElementById('modeIcon').textContent  = isDark ? '☀️' : '🌙';
+  document.getElementById('modeLabel').textContent = isDark ? 'DAYLIGHT' : 'NIGHT';
+}
+
+function tickClock(){
+  const n = new Date();
+  // 12-hour format in Malaysia time (UTC+8)
+  const myTime = new Date(n.toLocaleString('en-US', {timeZone:'Asia/Kuala_Lumpur'}));
+  let h = myTime.getHours();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  const mm = String(myTime.getMinutes()).padStart(2,'0');
+  const ss = String(myTime.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = `${h}:${mm}:${ss} ${ampm}`;
+
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dayName = days[myTime.getDay()];
+  const date = myTime.getDate();
+  const month = months[myTime.getMonth()];
+  const year = myTime.getFullYear();
+  document.getElementById('date-display').textContent = `${dayName} · ${date} ${month} ${year}`;
+}
+tickClock(); setInterval(tickClock,1000);
+
+// ══════════════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════════════
+function setPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>{
+    if(t.textContent.trim().toLowerCase().startsWith(id.charAt(0).toUpperCase()+id.slice(1).charAt(0).toLowerCase()))
+      t.classList.add('active');
+  });
+  // match by onclick
+  document.querySelectorAll('.nav-tab').forEach(t=>{
+    if(t.getAttribute('onclick').includes("'"+id+"'")) t.classList.add('active');
+  });
+}
+
+// ══════════════════════════════════════════════════
+// PROGRESS CALCULATIONS
+// ══════════════════════════════════════════════════
+function calcProgress(proj){
+  const ds = dayOf(proj.design_start);
+  const go = dayOf(proj.grand_opening);
+  const total = go - ds;
+  const elapsed = Math.max(0, Math.min(TODAY_DAY - ds, total));
+  return Math.round(elapsed / total * 100);
+}
+
+function currentPhase(proj){
+  if(TODAY < proj.design_start)  return {name:'Not Started',        idx:-1};
+  if(TODAY < proj.procure_start) return {name:'Design & Approvals', idx:0};
+  if(TODAY < proj.constr_start)  return {name:'Procurement',        idx:1};
+  if(TODAY < proj.fitout_start)  return {name:'Construction',       idx:2};
+  if(TODAY < proj.soft_launch)   return {name:'Fit-Out & Install',  idx:3};
+  if(TODAY <= proj.grand_opening)return {name:'Training',             idx:4};
+  return {name:'Complete', idx:5};
+}
+
+// ══════════════════════════════════════════════════
+// UPDATE OVERVIEW
+// ══════════════════════════════════════════════════
+function updateOverview(){
+  PROJECTS.forEach(p=>{
+    const pct = calcProgress(p);
+    const phase = currentPhase(p);
+    document.getElementById(p.id+'-bar').style.width = pct+'%';
+    document.getElementById(p.id+'-pct').textContent = pct+'%';
+    document.getElementById(p.id+'-phase-name').textContent = phase.name.toUpperCase();
+    // phase pip bars: completed/active = full opacity, future = dim
+    for(let i=1;i<=5;i++){
+      const el = document.getElementById(p.id+'-c'+i);
+      if(el){
+        const isActiveOrDone = (i-1) <= phase.idx;
+        el.classList.toggle('active-phase', isActiveOrDone);
+      }
+    }
+    // phase label active highlight
+    for(let i=1;i<=5;i++){
+      const lbls = document.querySelectorAll(`#${p.id.replace(/[^a-zA-Z0-9]/g,'')} .card-phase-lbl`);
+      // labels are in the card, target by position not easy without refs; skip for now
+    }
+    // days countdown
+    const du = daysUntil(p.grand_opening);
+    const statEl = document.getElementById('stat-'+p.id+'-days');
+    if(statEl) statEl.textContent = du > 0 ? du+'d' : 'OPEN';
+    // Update construction end (fitout_start - 1) and handover (soft_launch) in card date cells
+    const ms2El = document.getElementById(p.id+'-ms2');
+    if(ms2El){
+      ms2El.textContent = fmtDate(p.constr_start);
+    }
+    const ms3El = document.getElementById(p.id+'-ms3');
+    if(ms3El) ms3El.textContent = fmtDate(p.soft_launch);
+    // Update card status badge dynamically
+    const statusEl = document.getElementById(p.id+'-status');
+    const liveIds = ['picorp','pastries','glo'];
+    if(statusEl && !liveIds.includes(p.id)){
+      if(TODAY < p.design_start){
+        statusEl.className = 'card-status status-upcoming';
+        statusEl.textContent = '◌ UPCOMING';
+      } else if(TODAY <= p.grand_opening){
+        statusEl.className = 'card-status status-ongoing';
+        statusEl.textContent = '● ON GOING';
+      } else {
+        statusEl.className = 'card-status status-done';
+        statusEl.textContent = '✓ COMPLETE';
+      }
+    }
+  });
+  buildSummaryTimeline();
+}
+
+// ══════════════════════════════════════════════════
+// SUMMARY TIMELINE
+// ══════════════════════════════════════════════════
+function buildSummaryTimeline(){
+  const el = document.getElementById('summary-timeline');
+
+  // month axis
+  let axHtml = `<div style="display:flex;margin-left:214px;margin-bottom:6px;">`;
+  MONTHS.forEach(m=>{
+    const w = (m.days/TOTAL_DAYS*100).toFixed(3)+'%';
+    const lbl = m.m === 11 ? '' : m.name;  // hide December label
+    axHtml += `<div class="month-tick" style="width:${w};flex-shrink:0;">${lbl}</div>`;
+  });
+  axHtml += `</div>`;
+
+  const todayPct = (TODAY_DAY/TOTAL_DAYS*100).toFixed(3)+'%';
+
+  let html = axHtml;
+
+  function seg(s,e,color,label,total,op=0.85){
+    const l=((s/TOTAL_DAYS)*100).toFixed(3)+'%';
+    const w=(((e-s)/TOTAL_DAYS)*100).toFixed(3)+'%';
+    const wPct=(e-s)/total*100;
+    return `<div class="tl-seg" style="left:${l};width:${w};background:${color};opacity:${op};">${wPct>8?label:''}</div>`;
+  }
+
+  PROJECTS.forEach(proj=>{
+    const ds=dayOf(proj.design_start), ps=dayOf(proj.procure_start),
+          cs=dayOf(proj.constr_start), fs=dayOf(proj.fitout_start),
+          ls=dayOf(proj.soft_launch), go=dayOf(proj.grand_opening);
+    const total = go-ds;
+
+    var isCompleted = (proj.id === 'picorp' || proj.id === 'pastries' || proj.id === 'glo');
+    var isKIV       = false;
+    var segOp = isCompleted ? 0.3 : (isKIV ? 0.45 : 0.85);
+    var overlayHtml = '';
+    if(isCompleted){
+      overlayHtml = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;">
+        <span class=\"blink-completed\" style=\"font-size:9px;font-weight:800;letter-spacing:2px;color:#fff;background:rgba(52,199,89,0.82);padding:2px 8px;border-radius:4px;text-transform:uppercase;\">● LIVE</span>
+      </div>`;
+    } else if(isKIV){
+      overlayHtml = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;">
+        <span style=\"font-size:9px;font-weight:800;letter-spacing:2px;color:#fff;background:rgba(255,149,0,0.82);padding:2px 8px;border-radius:4px;text-transform:uppercase;\">⏸ KIV</span>
+      </div>`;
+    }
+    var completedBadge = isCompleted
+      ? `<span class="blink-completed" style="font-size:8px;font-weight:700;letter-spacing:1px;color:var(--success);background:rgba(52,199,89,0.12);border:1px solid rgba(52,199,89,0.3);padding:1px 5px;border-radius:4px;margin-left:6px;">LIVE</span>`
+      : (isKIV
+          ? `<span style="font-size:8px;font-weight:700;letter-spacing:1px;color:#ff9500;background:rgba(255,149,0,0.12);border:1px solid rgba(255,149,0,0.3);padding:1px 5px;border-radius:4px;margin-left:6px;">KIV</span>`
+          : '');
+    // For bukit: skip training segment (phase 4), bar ends at grand_opening directly after fitout
+    const trainingSegHtml = (proj.id === 'bukit') ? '' : seg(ls,go+1,'var(--p4)','TRAINING',total,segOp);
+    html += `<div class="timeline-row" style="${(isCompleted||isKIV) ? 'opacity:0.65;' : ''}">
+      <div class="tl-label"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${proj.color};margin-right:6px;"></span>${proj.name}${completedBadge}</div>
+      <div class="tl-track">
+        ${seg(ds,ps,'var(--p1)','DESIGN',total,segOp)}
+        ${seg(ps,cs,'var(--p5)','PROCURE',total,segOp)}
+        ${seg(cs,fs,'var(--p2)','CONSTRUCTION',total,segOp)}
+        ${seg(fs,ls,'var(--p3)','FIT-OUT',total,segOp)}
+        ${trainingSegHtml}
+        ${(function(){
+          var lines=''; var cur=0;
+          while(cur<=TOTAL_DAYS){
+            var d=new Date(START_DATE.getTime()+cur*86400000);
+            var y2=d.getFullYear(),m2=d.getMonth();
+            var monthStart=dayOf(new Date(y2,m2,1));
+            var monthMid=dayOf(new Date(y2,m2,15));
+            var monthEndD=dayOf(new Date(y2,m2+1,0));
+            var pctS=((monthStart/TOTAL_DAYS)*100).toFixed(3)+'%';
+            var pctM=((monthMid/TOTAL_DAYS)*100).toFixed(3)+'%';
+            lines+=`<div class="tl-grid-month" style="left:${pctS};"></div>`;
+            lines+=`<div class="tl-grid-mid" style="left:${pctM};"></div>`;
+            cur=monthEndD+1;
+          }
+          return lines;
+        })()}
+        ${overlayHtml}
+        <div class="tl-today" style="left:${todayPct}"></div>
+        <div class="tl-opening" style="left:${(go/TOTAL_DAYS*100).toFixed(3)}%;background:${proj.color};"></div>
+      </div>
+    </div>`;
+  });
+
+  // legend
+  html += `<div style="display:flex;gap:20px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap;">`;
+  PHASE_META.forEach(pm=>{
+    html += `<div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted2);">
+      <div style="width:10px;height:10px;border-radius:2px;background:${pm.color};opacity:0.85;"></div>${pm.name}</div>`;
+  });
+  html += `<div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--accent);margin-left:auto;">
+    <div style="width:10px;height:10px;background:var(--accent);transform:rotate(45deg);"></div>Grand Opening</div>`;
+  html += `</div>`;
+
+  el.innerHTML = html;
+
+  // ── Cursor date label ──
+  const tlLabel = document.getElementById('tl-cursor-label');
+  const _months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const _days   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  el.addEventListener('mousemove', e => {
+    const track = e.target.closest('.tl-track');
+    if(!track){ tlLabel.style.opacity='0'; return; }
+    const rect = track.getBoundingClientRect();
+    const xFrac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const dayAbs = Math.round(xFrac * TOTAL_DAYS);
+    const date = new Date(START_DATE.getTime() + dayAbs * 86400000);
+    const str = _days[date.getDay()] + ', ' + date.getDate() + ' ' + _months[date.getMonth()] + ' ' + date.getFullYear();
+    tlLabel.textContent = '📅 ' + str;
+    let lx = e.clientX + 14, ly = e.clientY - 36;
+    if(lx + 210 > window.innerWidth) lx = e.clientX - 220;
+    if(ly < 0) ly = e.clientY + 10;
+    tlLabel.style.left = lx + 'px';
+    tlLabel.style.top  = ly + 'px';
+    tlLabel.style.opacity = '1';
+  });
+  el.addEventListener('mouseleave', () => { tlLabel.style.opacity = '0'; });
+}
+
+// ══════════════════════════════════════════════════
+// GANTT
+// ══════════════════════════════════════════════════
+const activeFilters = {glo:true, shah:true, lala:true, toppen:true, bukit:true, picorp:true, pastries:true};
+
+function toggleFilter(id){
+  activeFilters[id] = !activeFilters[id];
+  const btn = document.getElementById('fb-'+id);
+  btn.classList.toggle('on', activeFilters[id]);
+  renderGantt();
+}
+
+// ── Phase collapse state: key = "projId-phaseIdx", true = collapsed ──
+// All phases start collapsed — click to expand
+const PHASE_COLLAPSED = {};
+PROJECTS.forEach(proj => {
+  for(let pi = 0; pi < PHASE_META.length; pi++){
+    PHASE_COLLAPSED[proj.id + '-' + pi] = true;
+  }
+});
+function togglePhase(projId, pi){
+  const key = projId + '-' + pi;
+  PHASE_COLLAPSED[key] = !PHASE_COLLAPSED[key];
+  // Toggle task rows without full re-render for smoothness
+  const taskEls = document.querySelectorAll(`.g-task-row[data-phase-key="${key}"]`);
+  const chevron = document.getElementById('chev-' + key);
+  const collapsed = PHASE_COLLAPSED[key];
+  taskEls.forEach(el => el.classList.toggle('collapsed', collapsed));
+  if(chevron) chevron.className = 'g-phase-chevron ' + (collapsed ? 'closed' : 'open');
+}
+
+function renderGantt(){
+  const el = document.getElementById('ganttInner');
+
+  // ── Compute dynamic date window from visible projects only ──
+  const visibleProjs = PROJECTS.filter(p => activeFilters[p.id]);
+  if(!visibleProjs.length){ el.innerHTML = ''; return; }
+
+  let gMin = Infinity, gMax = -Infinity;
+  visibleProjs.forEach(proj => {
+    const ds = dayOf(proj.design_start), go = dayOf(proj.grand_opening);
+    if(ds < gMin) gMin = ds;
+    if(go > gMax) gMax = go;
+  });
+  // Add a small 2-day padding each side for breathing room
+  gMin = Math.max(0, gMin - 2);
+  gMax = Math.min(TOTAL_DAYS - 1, gMax + 2);
+  const gTotal = gMax - gMin + 1;
+
+  // Helper: convert global day offset → percent within the gantt window
+  function pct(day){ return ((day - gMin) / gTotal * 100).toFixed(3) + '%'; }
+  function pctW(days){ return (days / gTotal * 100).toFixed(3) + '%'; }
+
+  // Today line position (may be outside window if project is in future)
+  const todayInWindow = TODAY_DAY >= gMin && TODAY_DAY <= gMax;
+  const todayPct = pct(TODAY_DAY);
+
+  // ── Build month header for the window ──
+  let html = `<div class="gantt-month-header">`;
+  {
+    let cur = gMin;
+    while(cur <= gMax){
+      const d = new Date(START_DATE.getTime() + cur * 86400000);
+      const y = d.getFullYear(), m = d.getMonth();
+      // find end of this month within window
+      const monthEndAbs = dayOf(new Date(y, m + 1, 0));
+      const segEnd = Math.min(gMax, monthEndAbs);
+      const segDays = segEnd - cur + 1;
+      const w = pctW(segDays);
+      const label = new Date(y, m, 1).toLocaleString('en', {month:'short'}).toUpperCase() + ' ' + y;
+      html += `<div class="gm-cell" style="width:${w};">${label}</div>`;
+      cur = segEnd + 1;
+    }
+  }
+  html += `</div>`;
+
+  // ── Week header ──
+  html += `<div class="gantt-week-header">`;
+  {
+    // Snap to week start relative to gMin
+    let cur = gMin;
+    while(cur <= gMax){
+      const wDays = Math.min(7, gMax - cur + 1);
+      const w = pctW(wDays);
+      const d = new Date(START_DATE.getTime() + cur * 86400000);
+      html += `<div class="gw-cell" style="width:${w};">${d.getDate()}/${d.getMonth()+1}</div>`;
+      cur += 7;
+    }
+  }
+  html += `</div>`;
+
+  // ── Month grid lines (start / mid / end of each month) ──
+  html += `<div class="g-grid-overlay" id="gGridOverlay">`;
+  {
+    let cur = gMin;
+    while(cur <= gMax){
+      const d = new Date(START_DATE.getTime() + cur * 86400000);
+      const y = d.getFullYear(), m = d.getMonth();
+      const monthStart = dayOf(new Date(y, m, 1));
+      const monthMid   = dayOf(new Date(y, m, 15));
+      const monthEnd   = dayOf(new Date(y, m + 1, 0));
+
+      // Start of month — solid, slightly brighter
+      if(monthStart >= gMin && monthStart <= gMax){
+        html += `<div class="g-grid-line g-grid-month" style="left:${pct(monthStart)};"></div>`;
+      }
+      // Mid month (15th) — dashed, dimmer
+      if(monthMid >= gMin && monthMid <= gMax){
+        html += `<div class="g-grid-line g-grid-mid" style="left:${pct(monthMid)};"></div>`;
+      }
+      // Move to next month
+      cur = monthEnd + 1;
+    }
+  }
+  html += `</div>`;
+  visibleProjs.forEach(proj => {
+    const ds=dayOf(proj.design_start), ps=dayOf(proj.procure_start),
+          cs=dayOf(proj.constr_start), fs=dayOf(proj.fitout_start),
+          ls=dayOf(proj.soft_launch),  go=dayOf(proj.grand_opening);
+    const phaseStarts=[ds, ps, cs, fs, ls];
+    const phaseDurs=[cs-ds, cs-ps, fs-cs, ls-fs, go-ls];
+
+    var isCompletedG = (proj.id === 'picorp' || proj.id === 'pastries' || proj.id === 'glo');
+    var isInReview   = false;
+    var completedStamp = isCompletedG ? `<div style="position:absolute;top:0;bottom:0;left:${pct(ds)};width:${pctW(go-ds)};display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;">
+      <span class=\"blink-completed\" style=\"font-size:8px;font-weight:800;letter-spacing:2px;color:#fff;background:rgba(100,100,110,0.82);padding:1px 8px;border-radius:3px;text-transform:uppercase;\">● LIVE</span>
+    </div>` : (isInReview ? `<div style="position:absolute;top:0;bottom:0;left:${pct(ds)};width:${pctW(go-ds)};display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;">
+      <span style=\"font-size:8px;font-weight:800;letter-spacing:2px;color:#fff;background:rgba(255,149,0,0.82);padding:1px 8px;border-radius:3px;text-transform:uppercase;\">⏸ IN REVIEW</span>
+    </div>` : '');
+    var completedLabelBadge = isCompletedG ? ' <span class="blink-completed" style="font-size:8px;font-weight:700;letter-spacing:1px;color:var(--muted2);background:var(--s3);border:1px solid var(--border);padding:1px 5px;border-radius:3px;">LIVE</span>' : (isInReview ? ' <span style="font-size:8px;font-weight:700;letter-spacing:1px;color:#ff9500;background:rgba(255,149,0,0.12);border:1px solid rgba(255,149,0,0.3);padding:1px 5px;border-radius:3px;">IN REVIEW</span>' : '');
+    html += `<div class="g-project-header" style="${isCompletedG ? 'opacity:0.55;' : (isInReview ? 'opacity:0.6;' : '')}">
+      <div class="g-proj-label" style="color:${proj.color};border-left:3px solid ${proj.color};">
+        ${proj.name}${completedLabelBadge}
+      </div>
+      <div class="g-proj-bar-area">
+        <div class="g-proj-band" style="left:${pct(ds)};width:${pctW(go-ds)};background:${proj.color};"></div>
+        ${completedStamp}
+        ${todayInWindow ? `<div class="g-today" style="left:${todayPct};"></div>` : ''}
+      </div>
+    </div>`;
+
+    PHASE_META.forEach((pm,pi)=>{
+      // Skip training/handover phase for bukit — no training period
+      if(proj.id === 'bukit' && pi === 4) return;
+      const phStart=phaseStarts[pi], phDur=phaseDurs[pi];
+      const key = proj.id + '-' + pi;
+      const isCollapsed = PHASE_COLLAPSED[key] || false;
+      html += `<div class="g-phase-row${isCompletedG ? ' completed-phase' : ''}" onclick="togglePhase('${proj.id}',${pi})" style="${isCompletedG ? 'opacity:0.45;' : (isInReview ? 'opacity:0.5;' : '')}">
+        <div class="g-phase-label" style="color:${pm.color};">
+          <div style="width:3px;height:12px;background:${pm.color};border-radius:1px;opacity:0.6;flex-shrink:0;"></div>
+          ${pm.name}
+          <span class="g-phase-chevron ${isCollapsed ? 'closed' : 'open'}" id="chev-${key}">▾</span>
+        </div>
+        <div class="g-phase-bar-area">
+          <div class="g-phase-line" style="left:${pct(phStart)};width:${pctW(phDur)};background:${pm.color};"></div>
+          ${todayInWindow ? `<div class="g-today" style="left:${todayPct};"></div>` : ''}
+        </div>
+      </div>`;
+
+      const tasks = TASKS_BY_PHASE[pi];
+      const offsets = TASK_OFFSETS[pi];
+      // Scale offsets to fit within actual phase duration
+      const rawOffsets = offsets.map(o => o || [0,4]);
+      const maxRaw = Math.max(...rawOffsets.map(o => o[1]));
+      const scale = phDur > 0 ? Math.min(1, phDur / maxRaw) : 1;
+      tasks.forEach((task,ti)=>{
+        const rel=rawOffsets[ti]||[0,4];
+        const scaledS=Math.round(rel[0]*scale), scaledE=Math.max(scaledS+1, Math.round(rel[1]*scale));
+        const absS=phStart+scaledS, absE=phStart+scaledE;
+        const startD=new Date(START_DATE.getTime()+absS*86400000);
+        const endD=new Date(START_DATE.getTime()+absE*86400000);
+        html += `<div class="g-task-row${isCollapsed ? ' collapsed' : ''}" data-phase-key="${key}">
+          <div class="g-task-label" title="${task}">${task}</div>
+          <div class="g-bar-area">
+            <div class="g-bar" style="left:${pct(absS)};width:${pctW(absE-absS)};background:${pm.color};"
+              data-name="${task}" data-phase="${pm.name}" data-proj="${proj.name}"
+              data-start="${fmtDate(startD)}" data-end="${fmtDate(endD)}" data-dur="${absE-absS}d"
+              onmouseenter="showTip(event,this)" onmouseleave="hideTip()"></div>
+            ${todayInWindow ? `<div class="g-today" style="left:${todayPct};"></div>` : ''}
+          </div>
+        </div>`;
+      });
+    });
+
+    // Grand Opening milestone
+    html += `<div class="g-milestone-row">
+      <div class="g-ms-label" style="color:${proj.color};">▸ Grand Opening</div>
+      <div class="g-ms-bar-area">
+        <div class="g-diamond" style="left:${pct(go)};background:${proj.color};"></div>
+        ${todayInWindow ? `<div class="g-today" style="left:${todayPct};"></div>` : ''}
+      </div>
+    </div>`;
+  });
+
+  el.innerHTML = html;
+  el._gMin   = gMin;
+  el._gTotal = gTotal;
+
+  const rangeStart = new Date(START_DATE.getTime() + gMin * 86400000);
+  const rangeEnd   = new Date(START_DATE.getTime() + gMax * 86400000);
+  document.getElementById('gantt-date-range').textContent = `${fmtDate(rangeStart)} → ${fmtDate(rangeEnd)}`;
+}
+
+// ── GANTT DATE CURSOR ──
+(function(){
+  const scroll    = document.getElementById('ganttScroll');
+  const inner     = document.getElementById('ganttInner');
+  const cursor    = document.getElementById('gantt-cursor');
+  const label     = document.getElementById('gantt-cursor-label');
+  const LABEL_COL = 220;
+
+  scroll.addEventListener('mousemove', e => {
+    const innerRect = inner.getBoundingClientRect();
+    const xFromBarStart = (e.clientX - innerRect.left) + scroll.scrollLeft - LABEL_COL;
+    const barWidth = inner.scrollWidth - LABEL_COL;
+
+    if(xFromBarStart < 0 || xFromBarStart > barWidth){
+      cursor.classList.remove('visible');
+      label.classList.remove('visible');
+      return;
+    }
+
+    const gMin   = inner._gMin;
+    const gTotal = inner._gTotal;
+    if(gMin === undefined) return;
+
+    const dayAbs = Math.floor(gMin + xFromBarStart / barWidth * gTotal);
+    const date   = new Date(START_DATE.getTime() + dayAbs * 86400000);
+    const days   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dateStr = days[date.getDay()] + ', ' + date.getDate() + ' ' + months[date.getMonth()] + ' ' + date.getFullYear();
+
+    cursor.style.left = (xFromBarStart + LABEL_COL) + 'px';
+    cursor.classList.add('visible');
+
+    let lx = e.clientX + 14, ly = e.clientY - 36;
+    if(lx + 180 > window.innerWidth) lx = e.clientX - 194;
+    if(ly < 0) ly = e.clientY + 10;
+    label.style.left = lx + 'px';
+    label.style.top  = ly + 'px';
+    label.textContent = dateStr;
+    label.classList.add('visible');
+  });
+
+  scroll.addEventListener('mouseleave', () => {
+    cursor.classList.remove('visible');
+    label.classList.remove('visible');
+  });
+})();
+const tip = document.getElementById('tooltip');
+function showTip(e, el){
+  document.getElementById('tt-name').textContent = el.dataset.name;
+  document.getElementById('tt-phase').textContent = el.dataset.phase + ' · ' + el.dataset.proj;
+  document.getElementById('tt-start').textContent = el.dataset.start;
+  document.getElementById('tt-end').textContent = el.dataset.end;
+  document.getElementById('tt-dur').textContent = el.dataset.dur;
+  tip.classList.add('show');
+  moveTip(e);
+}
+function hideTip(){ tip.classList.remove('show'); }
+document.addEventListener('mousemove', e=>{
+  if(tip.classList.contains('show')) moveTip(e);
+});
+function moveTip(e){
+  let x=e.clientX+14, y=e.clientY-30;
+  if(x+220>window.innerWidth) x=e.clientX-234;
+  if(y<0) y=0;
+  tip.style.left=x+'px'; tip.style.top=y+'px';
+}
+
+// ══════════════════════════════════════════════════
+// STATUS PAGE
+// ══════════════════════════════════════════════════
+function buildStatusPage(){
+  const el = document.getElementById('statusGrid');
+  let html = '';
+
+  PROJECTS.forEach(proj=>{
+    const pct = calcProgress(proj);
+    const phase = currentPhase(proj);
+    const du = daysUntil(proj.grand_opening);
+
+    const ds=dayOf(proj.design_start), cs=dayOf(proj.constr_start),
+          fs=dayOf(proj.fitout_start), ls=dayOf(proj.soft_launch),
+          go=dayOf(proj.grand_opening);
+    const total=go-ds;
+
+    function phasePct(s,e){
+      if(TODAY_DAY<=s) return 0;
+      if(TODAY_DAY>=e) return 100;
+      return Math.round((TODAY_DAY-s)/(e-s)*100);
+    }
+
+    const phases=[
+      {name:'Design & Approvals',pct:phasePct(ds,cs),color:'var(--p1)'},
+      {name:'Construction',pct:phasePct(cs,fs),color:'var(--p2)'},
+      {name:'Fit-Out & Install',pct:phasePct(fs,ls),color:'var(--p3)'},
+      {name:'Training',pct:phasePct(ls,go),color:'var(--p4)'},
+    ];
+
+    // next milestone
+    const milestones=[
+      {name:'Construction Start',date:proj.constr_start},
+      {name:'Fit-Out Start',date:proj.fitout_start},
+      {name:'Training',date:proj.soft_launch},
+      {name:'Grand Opening',date:proj.grand_opening},
+    ];
+    const nextMs = milestones.find(m=>m.date>TODAY);
+
+    var isCompletedS = (proj.id === 'picorp');
+    html += `<div class="status-proj-card" style="${isCompletedS ? 'opacity:0.7;' : ''}">
+      <div class="spc-header">
+        <div class="spc-stripe" style="background:${proj.color};"></div>
+        <div class="spc-info">
+          <div class="spc-name">${proj.name}${isCompletedS ? ' <span class=\"blink-completed\" style=\"font-size:8px;font-weight:700;letter-spacing:1px;color:var(--muted2);background:var(--s3);border:1px solid var(--border);padding:1px 5px;border-radius:3px;\">LIVE</span>' : ''}</div>
+          <div class="spc-sub">${isCompletedS ? '● LIVE' : phase.name}</div>
+        </div>
+        <div class="spc-pct" style="color:${proj.color}">${pct}%</div>
+      </div>
+      <div class="spc-body">
+        <div class="spc-phases">
+          ${phases.map(ph=>`<div class="phase-progress-row">
+            <div class="ppr-top">
+              <span class="ppr-name">${ph.name}</span>
+              <span class="ppr-stat" style="color:${ph.color}">${ph.pct}%</span>
+            </div>
+            <div class="ppr-bar"><div class="ppr-fill" style="width:${ph.pct}%;background:${ph.color};"></div></div>
+          </div>`).join('')}
+        </div>
+        <div class="next-up">
+          ${nextMs
+            ? `<div class="next-up-label">Next Milestone</div>
+               <div class="next-up-item">${nextMs.name}</div>
+               <div class="next-up-days">in ${daysUntil(nextMs.date)} days · ${fmtDate(nextMs.date)}</div>`
+            : `<div class="next-up-label">Status</div>
+               <div class="next-up-item" style="color:var(--success)">All milestones complete ✓</div>`}
+        </div>
+      </div>
+    </div>`;
+  });
+
+  // Overlap card
+  html += `<div class="overlap-card">
+    <div class="oc-title">⚡ Concurrent Activity Periods</div>
+    <div class="oc-row">
+      <div class="oc-dots"><div class="oc-dot" style="background:var(--glo)"></div><div class="oc-dot" style="background:var(--shah)"></div></div>
+      <div class="oc-desc">GLO Construction overlaps Shah Alam Design</div>
+      <div class="oc-period">23 Mar – 30 Mar 2026</div>
+    </div>
+    <div class="oc-row">
+      <div class="oc-dots"><div class="oc-dot" style="background:var(--shah)"></div><div class="oc-dot" style="background:var(--lala)"></div></div>
+      <div class="oc-desc">Shah Alam Construction overlaps Lalaport Design</div>
+      <div class="oc-period">26 Mar – 27 Apr 2026</div>
+    </div>
+    <div class="oc-row">
+      <div class="oc-dots"><div class="oc-dot" style="background:var(--glo)"></div><div class="oc-dot" style="background:var(--shah)"></div><div class="oc-dot" style="background:var(--lala)"></div></div>
+      <div class="oc-desc" style="color:var(--accent);font-weight:600">All three outlets active simultaneously — peak resource period</div>
+      <div class="oc-period" style="color:var(--accent)">26 Mar – 24 Apr 2026</div>
+    </div>
+  </div>`;
+
+  el.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+
+// Budget data (RM)
+const BUDGETS = {
+  picorp:   250000,
+  pastries: 250000,
+  glo:     1500000,
+  shah:     700000,
+  bukit:    200000,
+  lala:    1500000,
+  toppen:  1500000,
+};
+
+// Actual spend data (RM) — editable by team
+const ACTUAL_SPEND = {
+  picorp:   285000,
+  pastries: 210000,
+  glo:      180000,
+  shah:       8000,
+  bukit:         0,
+  lala:          0,
+  toppen:        0,
+};
+
+// Phase cost weightings (% of total budget)
+const PHASE_WEIGHTS = {
+  design: 0.10,   // 10% Design & Approvals
+  constr: 0.55,   // 55% Construction
+  fitout: 0.28,   // 28% Fit-Out & Install
+  launch: 0.07,   // 7%  Training
+};
+
+function calcSpent(proj){
+  const budget = BUDGETS[proj.id];
+  const pct = calcProgress(proj) / 100;
+  // spent tracks proportionally with progress
+  return Math.round(budget * pct);
+}
+
+function calcPhaseSpent(proj){
+  const budget = BUDGETS[proj.id];
+  const ds=dayOf(proj.design_start), cs=dayOf(proj.constr_start),
+        fs=dayOf(proj.fitout_start), ls=dayOf(proj.soft_launch),
+        go=dayOf(proj.grand_opening);
+
+  function phasePct(s,e){
+    if(TODAY_DAY<=s) return 0;
+    if(TODAY_DAY>=e) return 1;
+    return (TODAY_DAY-s)/(e-s);
+  }
+
+  return {
+    design: Math.round(budget * PHASE_WEIGHTS.design * phasePct(ds,cs)),
+    constr: Math.round(budget * PHASE_WEIGHTS.constr * phasePct(cs,fs)),
+    fitout: Math.round(budget * PHASE_WEIGHTS.fitout * phasePct(fs,ls)),
+    launch: Math.round(budget * PHASE_WEIGHTS.launch * phasePct(ls,go)),
+  };
+}
+
+function fmtRM(n){
+  if(n>=1000000) return 'RM '+(n/1000000).toFixed(2)+'M';
+  if(n>=1000) return 'RM '+(n/1000).toFixed(0)+'K';
+  return 'RM '+n.toLocaleString();
+}
+function fmtRMFull(n){
+  return 'RM '+n.toLocaleString('en-MY');
+}
+
+function budgetStatus(pct){
+  if(pct === 0) return {cls:'cw-pending', label:'PENDING'};
+  if(pct <= 50) return {cls:'cw-on-track', label:'ON TRACK'};
+  if(pct <= 80) return {cls:'cw-watch', label:'MONITOR'};
+  return {cls:'cw-on-track', label:'ON TRACK'};
+}
+
+// ══════════════════════════════════════════════════
+// BUILD COSTINGS PAGE
+// ══════════════════════════════════════════════════
+function buildOverviewFinancial(){
+  const totalBudget = Object.values(BUDGETS).reduce((a,b)=>a+b,0);
+  const totalSpent  = PROJECTS.reduce((a,p)=>a+calcSpent(p),0);
+  const totalActual = Object.values(ACTUAL_SPEND).reduce((a,b)=>a+b,0);
+  const totalRemain = totalBudget - totalActual;
+  const totalPct    = Math.round(totalSpent/totalBudget*100);
+  const actualPct   = Math.round(totalActual/totalBudget*100);
+  const variance    = totalActual - totalSpent;
+  const el = document.getElementById('overviewFinancialStrip');
+  if(!el) return;
+  el.innerHTML = `
+    <div class="cost-summary-cell">
+      <div class="csc-label">Total Portfolio Budget</div>
+      <div class="csc-val" style="color:var(--accent)">${fmtRM(totalBudget)}</div>
+      <div class="csc-sub">${fmtRMFull(totalBudget)}</div>
+    </div>
+    <div class="cost-summary-cell">
+      <div class="csc-label">Projected Expenditure</div>
+      <div class="csc-val" style="color:var(--p3)">${fmtRM(totalSpent)}</div>
+      <div class="csc-sub">${totalPct}% of budget (by progress)</div>
+    </div>
+    <div class="cost-summary-cell">
+      <div class="csc-label">Actual Spend</div>
+      <div class="csc-val" style="color:${variance>0?'var(--danger)':'var(--success)'}">${fmtRM(totalActual)}</div>
+      <div class="csc-sub">${actualPct}% of budget utilised</div>
+    </div>
+    <div class="cost-summary-cell">
+      <div class="csc-label">Remaining Budget</div>
+      <div class="csc-val" style="color:var(--success)">${fmtRM(totalRemain)}</div>
+      <div class="csc-sub">${100-actualPct}% uncommitted</div>
+    </div>
+    <div class="cost-summary-cell">
+      <div class="csc-label">Active Projects</div>
+      <div class="csc-val">${PROJECTS.filter(p=>calcProgress(p)>0 && calcProgress(p)<100).length}</div>
+      <div class="csc-sub">of ${PROJECTS.length} total projects</div>
+    </div>`;
+}
+
+function buildCostings(){
+  const totalBudget = Object.values(BUDGETS).reduce((a,b)=>a+b,0);
+  const totalSpent  = PROJECTS.reduce((a,p)=>a+calcSpent(p),0);
+  const totalActual = Object.values(ACTUAL_SPEND).reduce((a,b)=>a+b,0);
+  const totalRemain = totalBudget - totalActual;
+  const totalPct    = Math.round(totalSpent/totalBudget*100);
+  const actualPct   = Math.round(totalActual/totalBudget*100);
+  const variance    = totalActual - totalSpent;
+
+  // ── Summary Strip ──
+  document.getElementById('costSummaryStrip').innerHTML = `
+    <div class="cost-summary-cell">
+      <div class="csc-label">Total Portfolio Budget</div>
+      <div class="csc-val" style="color:var(--accent)">${fmtRM(totalBudget)}</div>
+      <div class="csc-sub">${fmtRMFull(totalBudget)}</div>
+    </div>
+    <div class="cost-summary-cell">
+      <div class="csc-label">Projected Expenditure</div>
+      <div class="csc-val" style="color:var(--p3)">${fmtRM(totalSpent)}</div>
+      <div class="csc-sub">${totalPct}% of budget (by progress)</div>
+    </div>
+    <div class="cost-summary-cell">
+      <div class="csc-label">Actual Spend</div>
+      <div class="csc-val" style="color:${variance>0?'var(--danger)':'var(--success)'}">${fmtRM(totalActual)}</div>
+      <div class="csc-sub">${actualPct}% of budget utilised</div>
+    </div>
+    <div class="cost-summary-cell">
+      <div class="csc-label">Remaining Budget</div>
+      <div class="csc-val" style="color:var(--success)">${fmtRM(totalRemain)}</div>
+      <div class="csc-sub">${100-actualPct}% uncommitted</div>
+    </div>
+    <div class="cost-summary-cell">
+      <div class="csc-label">Active Projects</div>
+      <div class="csc-val">${PROJECTS.filter(p=>calcProgress(p)>0 && calcProgress(p)<100).length}</div>
+      <div class="csc-sub">of ${PROJECTS.length} total projects</div>
+    </div>`;
+
+  // ── Portfolio Bar Chart ──
+  const maxBudget = Math.max(...Object.values(BUDGETS));
+  let portHtml = '';
+  PROJECTS.forEach(proj=>{
+    const budget     = BUDGETS[proj.id];
+    const spent      = calcSpent(proj);
+    const actual     = ACTUAL_SPEND[proj.id] || 0;
+    const budgetW    = (budget/maxBudget*100).toFixed(2);
+    const spentW     = (spent/maxBudget*100).toFixed(2);
+    const actualW    = (actual/maxBudget*100).toFixed(2);
+    const actualPct  = budget > 0 ? (actual/budget*100).toFixed(1) : 0;
+    portHtml += `<div class="port-row" style="align-items:flex-start;margin-bottom:10px;">
+      <div class="port-label" style="padding-top:2px;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${proj.color};margin-right:6px;"></span>${proj.name}</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:3px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div style="font-size:8px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;width:52px;flex-shrink:0;">Budget</div>
+          <div class="port-track" style="flex:1;position:relative;">
+            <div style="position:absolute;top:0;left:0;bottom:0;width:${budgetW}%;background:var(--s3);border-radius:8px;"></div>
+            <div style="position:absolute;top:0;left:0;bottom:0;width:${spentW}%;background:${proj.color};border-radius:8px;opacity:0.35;"></div>
+          </div>
+          <div style="font-size:10px;color:var(--muted);width:60px;text-align:right;flex-shrink:0;">${fmtRM(budget)}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div style="font-size:8px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;width:52px;flex-shrink:0;">Actual</div>
+          <div class="port-track" style="flex:1;position:relative;">
+            <div style="position:absolute;top:0;left:0;bottom:0;width:${budgetW}%;background:var(--s3);border-radius:8px;"></div>
+            <div style="position:absolute;top:0;left:0;bottom:0;width:${actualW}%;background:${proj.color};border-radius:8px;min-width:${actual>0?'3px':'0'};"></div>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:${proj.color};width:60px;text-align:right;flex-shrink:0;">${fmtRM(actual)}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('portChart').innerHTML = portHtml;
+
+  // ── Per-Project Cost Cards ──
+  const phaseNames = ['Design & Approvals','Construction','Fit-Out & Install','Training'];
+  const phaseColors = ['var(--p1)','var(--p5)','var(--p2)','var(--p3)','var(--p4)'];
+  const phaseKeys   = ['design','constr','fitout','launch'];
+  const phaseBudgetPcts = [PHASE_WEIGHTS.design, PHASE_WEIGHTS.constr, PHASE_WEIGHTS.fitout, PHASE_WEIGHTS.launch];
+
+  let gridHtml = '';
+  PROJECTS.forEach(proj=>{
+    const budget   = BUDGETS[proj.id];
+    const spent    = calcSpent(proj);
+    const actual   = ACTUAL_SPEND[proj.id] || 0;
+    const remain   = budget - actual;
+    const projPct  = Math.round(spent/budget*100);
+    const actualPct= Math.round(actual/budget*100);
+    const variance = actual - spent;
+    const phaseSpent = calcPhaseSpent(proj);
+    const status   = budgetStatus(actualPct);
+    const progress = calcProgress(proj);
+    const varColor = variance > 0 ? 'var(--danger)' : variance < 0 ? 'var(--success)' : 'var(--muted)';
+    const varLabel = variance > 0 ? `▲ ${fmtRM(Math.abs(variance))} over projected` : variance < 0 ? `▼ ${fmtRM(Math.abs(variance))} under projected` : 'On track';
+
+    let breakdownHtml = '';
+    phaseKeys.forEach((k,i)=>{
+      const phaseBudget = Math.round(budget * phaseBudgetPcts[i]);
+      const phSpent = phaseSpent[k];
+      const phPct = phaseBudget>0 ? Math.min(100,Math.round(phSpent/phaseBudget*100)) : 0;
+      breakdownHtml += `<div class="cpb-row">
+        <div class="cpb-dot" style="background:${phaseColors[i]}"></div>
+        <div class="cpb-name">${phaseNames[i]}</div>
+        <div class="cpb-bar-wrap"><div class="cpb-bar-fill" style="width:${phPct}%;background:${phaseColors[i]};"></div></div>
+        <div class="cpb-amount">${fmtRM(phSpent)}</div>
+        <div class="cpb-pct">${phPct}%</div>
+      </div>`;
+    });
+
+    gridHtml += `<div class="cost-card">
+      <div class="cost-card-header">
+        <div class="cost-card-stripe" style="background:${proj.color}"></div>
+        <div class="cost-card-label">${proj.full}</div>
+        <div class="cost-card-name">${proj.name}</div>
+        <div class="cost-card-budget">Budget: ${fmtRMFull(budget)}</div>
+        <div class="cost-warning ${status.cls}">${status.label}</div>
+      </div>
+      <div class="cost-card-body">
+        <div class="cost-big-row">
+          <div>
+            <div class="cost-spent-label">Actual Spend</div>
+            <div class="cost-spent-val" style="color:${proj.color}">${fmtRM(actual)}</div>
+          </div>
+          <div class="cost-remaining">
+            <div class="cost-rem-label">REMAINING</div>
+            <div class="cost-rem-val" style="color:var(--success)">${fmtRM(remain)}</div>
+          </div>
+        </div>
+
+        <div class="cost-actual-wrap">
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Projected</div>
+            <div class="cost-bar-track"><div class="cost-bar-fill" style="width:${projPct}%;background:${proj.color};opacity:0.4;"></div></div>
+            <div class="cost-bar-val" style="color:var(--muted2)">${fmtRM(spent)}</div>
+          </div>
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Actual</div>
+            <div class="cost-bar-track"><div class="cost-bar-fill" style="width:${actualPct}%;background:${proj.color};"></div></div>
+            <div class="cost-bar-val" style="color:${proj.color}">${actualPct}%</div>
+          </div>
+          ${actual > 0 ? `<div class="cost-variance"><span style="font-size:9px;color:${varColor};">${varLabel}</span></div>` : ''}
+          <div class="cost-actual-edit">
+            <input class="cost-actual-input" id="actual-input-${proj.id}" type="number" placeholder="Enter actual spend (RM)" value="${actual||''}" />
+            <button class="cost-actual-save" onclick="saveActual('${proj.id}')">Save</button>
+          </div>
+        </div>
+
+        <div class="cost-phase-breakdown">
+          <div class="cpb-title">Cost by Phase</div>
+          ${breakdownHtml}
+        </div>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('costGrid').innerHTML = gridHtml;
+}
+
+function saveActual(projId){
+  const input = document.getElementById('actual-input-' + projId);
+  const val   = parseFloat(input.value) || 0;
+  ACTUAL_SPEND[projId] = val;
+  buildCostings();
+}
+
+updateOverview();
+renderGantt();
+
+// ── Live today-line: recalculate at Malaysia midnight ──
+(function scheduleMidnightRefresh(){
+  function msToMYMidnight(){
+    const now = new Date();
+    const myt = new Date(now.toLocaleString('en-US', {timeZone:'Asia/Kuala_Lumpur'}));
+    const midnight = new Date(myt); midnight.setHours(24,0,0,0);
+    return midnight - myt;
+  }
+  function refreshAtMidnight(){
+    const newToday = getMalaysiaToday();
+    window._liveToday = newToday;
+    updateOverview();
+    renderGantt();
+    setTimeout(refreshAtMidnight, msToMYMidnight());
+  }
+  setTimeout(refreshAtMidnight, msToMYMidnight());
+})();
+
+// ══════════════════════════════════════════════════
+// TASK CHECKLIST — FULL REBUILD
+// ══════════════════════════════════════════════════
+
+const TCK_PHASE_COLORS = {
+  'Design & Approvals': {bg:'rgba(46,204,140,0.15)',  color:'var(--p1)', hex:'#2ecc8c'},
+  'Procurement':        {bg:'rgba(212,160,255,0.15)', color:'var(--p5)', hex:'#d4a0ff'},
+  'Construction':       {bg:'rgba(245,166,35,0.15)',  color:'var(--p2)', hex:'#f5a623'},
+  'Fit-Out & Install':  {bg:'rgba(77,166,255,0.15)',  color:'var(--p3)', hex:'#4da6ff'},
+  'Training':             {bg:'rgba(255,110,180,0.15)', color:'var(--p4)', hex:'#ff6eb4'},
+};
+
+let TCK_LIST = [];
+let tckIdCounter = 0;
+
+function buildTaskList(){
+  TCK_LIST = [];
+  tckIdCounter = 0;
+  PROJECTS.forEach(proj => {
+    const ds  = dayOf(proj.design_start),
+          prs = dayOf(proj.procure_start),
+          cs  = dayOf(proj.constr_start),
+          fs  = dayOf(proj.fitout_start),
+          ls  = dayOf(proj.soft_launch),
+          go  = dayOf(proj.grand_opening);
+    const phaseStarts = [ds, prs, cs, fs, ls];
+    const phaseDurs   = [cs-ds, cs-prs, fs-cs, ls-fs, go-ls];
+    const phaseNames  = ['Design & Approvals','Procurement','Construction','Fit-Out & Install','Training'];
+
+    phaseNames.forEach((phaseName, pi) => {
+      const tasks   = TASKS_BY_PHASE[pi] || [];
+      const offsets = TASK_OFFSETS[pi]   || [];
+      const phStart = phaseStarts[pi];
+      const phDur   = phaseDurs[pi];
+      const rawOffsets = offsets.map(o => o || [0,4]);
+      const maxRaw = Math.max(...rawOffsets.map(o => o[1]));
+      const scale  = phDur > 0 ? Math.min(1, phDur / maxRaw) : 1;
+
+      tasks.forEach((taskName, ti) => {
+        const rel    = rawOffsets[ti] || [0, 4];
+        const scaledS = Math.round(rel[0]*scale), scaledE = Math.max(scaledS+1, Math.round(rel[1]*scale));
+        const absS   = phStart + scaledS;
+        const absE   = phStart + scaledE;
+        const startD = new Date(START_DATE.getTime() + absS * 86400000);
+        const endD   = new Date(START_DATE.getTime() + absE * 86400000);
+        const autoStatus = TODAY < startD ? 'pending' : TODAY > endD ? 'done' : 'active';
+
+        TCK_LIST.push({
+          id: tckIdCounter++,
+          projId: proj.id, projName: proj.name, projFull: proj.full,
+          projColor: proj.color, projHex: proj.hex,
+          phase: phaseName, phaseIdx: pi,
+          task: taskName, startDate: startD, endDate: endD,
+          autoStatus, checked: autoStatus === 'done',
+          pic: '',
+          company: ['Designer','Quantity Surveyor','Maincon','Suppliers','Operation Team'][pi] || '',
+          docs: [], editing: false,
+        });
+      });
+    });
+  });
+}
+
+function tckPopulateFilter(){
+  const sel = document.getElementById('filterProject');
+  if(!sel) return;
+  sel.innerHTML = '<option value="all">All Projects</option>';
+  PROJECTS.forEach(p => {
+    const o = document.createElement('option');
+    o.value = p.id; o.textContent = p.name;
+    sel.appendChild(o);
+  });
+}
+
+let tckSortKey = 'phase', tckSortDir = 1;
+
+function sortTasks(key){
+  if(tckSortKey === key) tckSortDir *= -1;
+  else { tckSortKey = key; tckSortDir = 1; }
+  document.querySelectorAll('.tck-table th').forEach(th => th.classList.remove('sorted'));
+  const saEl = document.getElementById('sa-' + key);
+  if(saEl){ saEl.parentElement.classList.add('sorted'); saEl.textContent = tckSortDir===1?'↓':'↑'; }
+  renderTasks();
+}
+
+function tckStatus(t){ return t.checked ? 'done' : t.autoStatus; }
+function statusOrder(s){ return {done:3, active:1, pending:2}[s]||2; }
+function getDocIcon(type){
+  if(!type) return '📎';
+  if(type.startsWith('image/')) return '🖼';
+  if(type==='application/pdf') return '📄';
+  if(type.includes('word')) return '📝';
+  return '📎';
+}
+
+// Track which groups are collapsed — all phases start collapsed
+const TCK_COLLAPSED = {};
+PROJECTS.forEach(p => {
+  [0,1,2,3,4].forEach(pi => { TCK_COLLAPSED[p.id + '-phase-' + pi] = true; });
+});
+
+function toggleGroup(key){
+  TCK_COLLAPSED[key] = !TCK_COLLAPSED[key];
+  renderTasks();
+}
+
+function renderTasks(){
+  const projF   = document.getElementById('filterProject')?.value || 'all';
+  const phaseF  = document.getElementById('filterPhase')?.value   || 'all';
+  const statusF = document.getElementById('filterStatus')?.value  || 'all';
+  const search  = (document.getElementById('taskSearch')?.value   || '').toLowerCase();
+
+  let filtered = TCK_LIST.filter(t => {
+    if(projF  !== 'all' && t.projId !== projF)  return false;
+    if(phaseF !== 'all' && t.phase  !== phaseF) return false;
+    const st = tckStatus(t);
+    if(statusF !== 'all' && st !== statusF)     return false;
+    if(search && ![t.task,t.projName,t.phase,t.pic,t.company].join(' ').toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  // Summary strip
+  const total    = filtered.length;
+  const done     = filtered.filter(t=>tckStatus(t)==='done').length;
+  const active   = filtered.filter(t=>tckStatus(t)==='active').length;
+  const pending  = filtered.filter(t=>tckStatus(t)==='pending').length;
+  const pct      = total ? Math.round(done/total*100) : 0;
+  const assigned = filtered.filter(t=>t.pic && t.pic.trim()).length;
+  const withDocs = filtered.filter(t=>t.docs.length>0).length;
+
+  const sumEl = document.getElementById('tckSummary');
+  if(sumEl) sumEl.innerHTML = `
+    <div class="tck-sum-cell"><div class="tck-sum-label">Showing</div><div class="tck-sum-val" style="color:var(--accent)">${total}</div><div class="tck-sum-sub">of ${TCK_LIST.length} tasks</div></div>
+    <div class="tck-sum-cell"><div class="tck-sum-label">Completed</div><div class="tck-sum-val" style="color:var(--success)">${done}</div><div class="tck-sum-sub">${pct}% done</div></div>
+    <div class="tck-sum-cell"><div class="tck-sum-label">In Progress</div><div class="tck-sum-val" style="color:var(--accent)">${active}</div><div class="tck-sum-sub">currently active</div></div>
+    <div class="tck-sum-cell"><div class="tck-sum-label">Pending</div><div class="tck-sum-val" style="color:var(--muted2)">${pending}</div><div class="tck-sum-sub">not started</div></div>
+    <div class="tck-sum-cell"><div class="tck-sum-label">PIC Assigned</div><div class="tck-sum-val">${assigned}</div><div class="tck-sum-sub">of ${total} tasks</div></div>
+    <div class="tck-sum-cell"><div class="tck-sum-label">With Documents</div><div class="tck-sum-val" style="color:var(--p3)">${withDocs}</div><div class="tck-sum-sub">files attached</div></div>`;
+
+  const tbody = document.getElementById('tckBody');
+  if(!tbody) return;
+
+  if(!filtered.length){
+    tbody.innerHTML = `<tr><td colspan="10" class="tck-empty">No tasks match your filters.</td></tr>`;
+    return;
+  }
+
+  // Group: project order preserved, then phase order
+  const projOrder = PROJECTS.map(p=>p.id);
+  const phaseOrder = ['Design & Approvals','Procurement','Construction','Fit-Out & Install','Training'];
+
+  // Build grouped map
+  const groups = {}; // projId -> phaseIdx -> [tasks]
+  filtered.forEach(t => {
+    if(!groups[t.projId]) groups[t.projId] = {};
+    if(!groups[t.projId][t.phaseIdx]) groups[t.projId][t.phaseIdx] = [];
+    groups[t.projId][t.phaseIdx].push(t);
+  });
+
+  let rowNum = 0;
+  let html = '';
+
+  projOrder.forEach(projId => {
+    if(!groups[projId]) return;
+    const proj = PROJECTS.find(p=>p.id===projId);
+    if(!proj) return;
+
+    const projTasks = filtered.filter(t=>t.projId===projId);
+    const projDone  = projTasks.filter(t=>tckStatus(t)==='done').length;
+    const projPct   = projTasks.length ? Math.round(projDone/projTasks.length*100) : 0;
+    const projKey   = 'proj-'+projId;
+    const isCollapsed = TCK_COLLAPSED[projKey];
+
+    // Project header row
+    html += `<tr class="tck-proj-group-header" onclick="toggleGroup('${projKey}')">
+      <td colspan="10">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:11px;opacity:0.6;transition:transform 0.2s;display:inline-block;transform:rotate(${isCollapsed?'-90':'0'}deg)">▾</span>
+          <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${proj.color};flex-shrink:0;"></span>
+          <span style="font-size:12px;font-weight:800;color:${proj.color};letter-spacing:0.5px;">${proj.full}</span>
+          <span style="font-family:'Inter',sans-serif;font-size:9px;color:var(--muted2);">${projTasks.length} tasks</span>
+          <span style="font-family:'Inter',sans-serif;font-size:9px;color:var(--muted2);">·</span>
+          <span style="font-family:'Inter',sans-serif;font-size:9px;color:var(--success);">${projDone} done</span>
+          <div style="flex:1;height:3px;background:var(--s3);border-radius:2px;max-width:120px;overflow:hidden;">
+            <div style="height:100%;width:${projPct}%;background:${proj.color};border-radius:2px;transition:width 0.4s;"></div>
+          </div>
+          <span style="font-family:'Inter',sans-serif;font-size:9px;color:${proj.color};font-weight:700;">${projPct}%</span>
+          <span style="margin-left:auto;font-size:9px;color:var(--muted2);">${isCollapsed?'click to expand':'click to collapse'}</span>
+        </div>
+      </td>
+    </tr>`;
+
+    if(isCollapsed) return;
+
+    phaseOrder.forEach((phaseName, pi) => {
+      if(!groups[projId][pi]) return;
+      const phaseTasks = groups[projId][pi];
+      const pc = TCK_PHASE_COLORS[phaseName] || {bg:'rgba(90,90,120,0.2)',color:'var(--muted)',hex:'#666'};
+      const phDone = phaseTasks.filter(t=>tckStatus(t)==='done').length;
+      const phKey  = projId + '-phase-' + pi;
+      const phCollapsed = TCK_COLLAPSED[phKey];
+
+      // Phase sub-header
+      html += `<tr class="tck-phase-group-header" onclick="toggleGroup('${phKey}')">
+        <td colspan="10">
+          <div style="display:flex;align-items:center;gap:10px;padding-left:28px;">
+            <span style="font-size:10px;opacity:0.5;transform:rotate(${phCollapsed?'-90':'0'}deg);display:inline-block;transition:transform 0.2s;">▾</span>
+            <span class="tck-phase-badge" style="background:${pc.bg};color:${pc.color}">${phaseName}</span>
+            <span style="font-family:'Inter',sans-serif;font-size:9px;color:var(--muted2);">${phaseTasks.length} tasks · ${phDone} done</span>
+          </div>
+        </td>
+      </tr>`;
+
+      if(phCollapsed) return;
+
+      phaseTasks.forEach(t => {
+        rowNum++;
+        const st = tckStatus(t);
+        const statusHtml = {
+          done:    `<span class="tck-status tck-s-done">✓ Done</span>`,
+          active:  `<span class="tck-status tck-s-active">● Active</span>`,
+          pending: `<span class="tck-status tck-s-pending">◌ Pending</span>`,
+        }[st] || '';
+
+        const docsHtml = t.docs.map((doc, di) => `
+          <div class="tck-doc-chip" onclick="viewDoc(${t.id},${di})">
+            <span class="doc-icon">${getDocIcon(doc.type)}</span>
+            <span class="doc-name" title="${doc.name}">${doc.name}</span>
+            <span class="doc-remove" onclick="removeDoc(event,${t.id},${di})">✕</span>
+          </div>`).join('');
+
+        const dateRange = `<span style="font-size:9px;color:var(--muted2)">${fmtDate(t.startDate)} → ${fmtDate(t.endDate)}</span>`;
+
+        if(t.editing){
+          html += `<tr class="tck-row tck-task-row${t.checked?' is-done':''}">
+            <td style="padding-left:44px"><div class="tck-checkbox${t.checked?' checked':''}" onclick="toggleTask(${t.id})"></div></td>
+            <td class="tck-row-num">${rowNum}</td>
+            <td><span class="tck-task-name${t.checked?' done':''}">${t.task}</span><br>${dateRange}</td>
+            <td><span class="tck-proj-badge" style="background:${t.projHex}20;color:${t.projColor}">● ${t.projName}</span></td>
+            <td><span class="tck-phase-badge" style="background:${pc.bg};color:${pc.color}">${t.phase}</span></td>
+            <td>${statusHtml}</td>
+            <td colspan="2">
+              <div class="tck-edit-wrap">
+                <div><div class="tck-inline-label">Person in Charge</div><input class="tck-inline-input" id="tck-pic-${t.id}" value="${t.pic}" placeholder="Full name…"></div>
+                <div><div class="tck-inline-label">Company</div><input class="tck-inline-input" id="tck-co-${t.id}" value="${t.company}" placeholder="Company name…"></div>
+              </div>
+            </td>
+            <td><div class="tck-docs">${docsHtml}<label class="tck-doc-add"><span>＋ Attach</span><input class="tck-file-input" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf" onchange="attachDocs(${t.id},this)"></label></div></td>
+            <td><div class="tck-action-btns"><button class="tck-save-btn" onclick="savePic(${t.id})">Save</button><button class="tck-cancel-btn" onclick="cancelEdit(${t.id})">Cancel</button></div></td>
+          </tr>`;
+        } else {
+          html += `<tr class="tck-row tck-task-row${t.checked?' is-done':''}">
+            <td style="padding-left:44px"><div class="tck-checkbox${t.checked?' checked':''}" onclick="toggleTask(${t.id})"></div></td>
+            <td class="tck-row-num">${rowNum}</td>
+            <td><span class="tck-task-name${t.checked?' done':''}">${t.task}</span><br>${dateRange}</td>
+            <td><span class="tck-proj-badge" style="background:${t.projHex}20;color:${t.projColor}">● ${t.projName}</span></td>
+            <td><span class="tck-phase-badge" style="background:${pc.bg};color:${pc.color}">${t.phase}</span></td>
+            <td>${statusHtml}</td>
+            <td><div class="tck-pic-name${!t.pic?' unassigned':''}">${t.pic||'Unassigned'}</div></td>
+            <td><div class="tck-company">${t.company||'—'}</div></td>
+            <td><div class="tck-docs">${docsHtml}<label class="tck-doc-add"><span>＋ Attach</span><input class="tck-file-input" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf" onchange="attachDocs(${t.id},this)"></label></div></td>
+            <td><div class="tck-action-btns"><button class="tck-edit-btn" onclick="editTask(${t.id})">✎ Edit</button></div></td>
+          </tr>`;
+        }
+      });
+    });
+  });
+
+  tbody.innerHTML = html;
+}
+
+function toggleTask(id){
+  const t = TCK_LIST.find(t=>t.id===id);
+  if(t){ t.checked=!t.checked; renderTasks(); }
+}
+function editTask(id){
+  TCK_LIST.forEach(t=>t.editing=false);
+  const t = TCK_LIST.find(t=>t.id===id);
+  if(t){ t.editing=true; renderTasks(); setTimeout(()=>document.getElementById('tck-pic-'+id)?.focus(),50); }
+}
+function savePic(id){
+  const t = TCK_LIST.find(t=>t.id===id);
+  if(!t) return;
+  t.pic     = document.getElementById('tck-pic-'+id)?.value.trim()||'';
+  t.company = document.getElementById('tck-co-'+id)?.value.trim()||'';
+  t.editing = false;
+  renderTasks();
+}
+function cancelEdit(id){
+  const t = TCK_LIST.find(t=>t.id===id);
+  if(t){ t.editing=false; renderTasks(); }
+}
+function attachDocs(id, input){
+  const t = TCK_LIST.find(t=>t.id===id);
+  if(!t||!input.files.length) return;
+  const files = Array.from(input.files);
+  let loaded = 0;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      t.docs.push({name:file.name, type:file.type, dataUrl:e.target.result});
+      if(++loaded===files.length) renderTasks();
+    };
+    reader.readAsDataURL(file);
+  });
+  input.value='';
+}
+function removeDoc(ev,id,di){
+  ev.stopPropagation();
+  const t = TCK_LIST.find(t=>t.id===id);
+  if(t){ t.docs.splice(di,1); renderTasks(); }
+}
+function viewDoc(id,di){
+  const t = TCK_LIST.find(t=>t.id===id);
+  if(!t) return;
+  const doc = t.docs[di];
+  if(!doc) return;
+  document.getElementById('docModalTitle').textContent = doc.name;
+  const body = document.getElementById('docModalBody');
+  if(doc.type.startsWith('image/')){
+    body.innerHTML = `<img src="${doc.dataUrl}" alt="${doc.name}">`;
+  } else if(doc.type==='application/pdf'){
+    body.innerHTML = `<iframe src="${doc.dataUrl}" style="width:100%;height:65vh;border:none;border-radius:4px;"></iframe>`;
+  } else {
+    body.innerHTML = `<div class="doc-preview-unsupported"><div style="font-size:48px;margin-bottom:12px">📎</div><div style="font-weight:700;margin-bottom:8px">${doc.name}</div><a href="${doc.dataUrl}" download="${doc.name}" style="color:var(--accent)">Download file</a></div>`;
+  }
+  document.getElementById('docModalOverlay').classList.add('show');
+}
+function closeDocModal(){
+  document.getElementById('docModalOverlay').classList.remove('show');
+}
+function markAllVisible(done){
+  const projF  = document.getElementById('filterProject')?.value||'all';
+  const phaseF = document.getElementById('filterPhase')?.value||'all';
+  const search = (document.getElementById('taskSearch')?.value||'').toLowerCase();
+  TCK_LIST.forEach(t => {
+    if(projF!=='all' && t.projId!==projF)   return;
+    if(phaseF!=='all' && t.phase!==phaseF)  return;
+    if(search && ![t.task,t.projName,t.phase,t.pic,t.company].join(' ').toLowerCase().includes(search)) return;
+    t.checked=done;
+  });
+  renderTasks();
+}
+
+function buildTasks(){
+  buildTaskList();
+  tckPopulateFilter();
+  renderTasks();
+}
+// buildTasks not needed (tasks page removed)
+buildTasks();
+buildStatusPage();
+buildCostings();
+buildOverviewFinancial();
+
+// ══════════════════════════════════════════════════
+// MAP MODAL
+// ══════════════════════════════════════════════════
+const MAP_LOCATIONS = {
+  picorp:   { name:'(WPC) Warehouse Office',       addr:'Mercu WPC, (OBJ) Outlet Bukit Jelutong Business & Technology Centre, Shah Alam', color:'#e040fb', place:'ChIJ4X_og-ZNzDERLrZm2C7Pz88' },
+  pastries: { name:'(CSE) Central Kitchen S6',      addr:'7-Eleven, Jalan Cenderawasih 6/7, Seksyen 6, Shah Alam',              color:'#ff9a3c', place:'ChIJN7-MdWZSzDERxFNmihcpd8s' },
+  glo:      { name:'(OGD) Outlet Glo TTDI',    addr:'699, Jalan Damansara, Taman Tun Dr Ismail, Kuala Lumpur',             color:'#ff6535', place:'ChIJj_dWfzhJzDERI9HaoLGBJq8' },
+  shah:     { name:'(OEB) Outlet PKNS Seksyen 14',     addr:'Persiaran Tasik, Seksyen 14, Shah Alam',                              color:'#3bc8f5', place:'ChIJQ435kYZSzDERvs0A5EFX4Xs' },
+  bukit:    { name:'(OBJ) Outlet Bukit Jelutong',   addr:'Jalan Bazar U8/101, Bukit Jelutong, Shah Alam',                       color:'#c8f530', place:'ChIJ4xrMBwBOzDERlTJkjtdXIMU' },
+  lala:     { name:'(OPT) Outlet Plaza TUAH', addr:'Plaza Tuah 1895, 2 Jalan Hang Tuah, Bukit Bintang, Kuala Lumpur',    color:'#b57eff', place:'ChIJI0m3LNI3zDEReIACpyVRHE8' },
+  toppen:   { name:'(OTJ) Outlet Toppen Johor',        addr:'No. 33A, Jalan Desa Harmonium, Taman Desa Tebrau, Johor Bahru',      color:'#ff3d7f', place:'ChIJ5eu_6p9u2jERBYoI5dwLfzY'  },
+};
+
+function openMap(projId){
+  const loc = MAP_LOCATIONS[projId];
+  if(!loc) return;
+  window.open(`https://www.google.com/maps/place/?q=place_id:${loc.place}`, '_blank');
+}
+function closeMap(){
+  document.getElementById('mapModalOverlay').classList.remove('show');
+  document.getElementById('mapModalIframe').src = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeMap(); });
+
+
+</script>
+</body>
+</html>
